@@ -16,7 +16,7 @@ export function markDead(player: Player): Player {
       ...player.log,
       {
         age: player.age,
-        text: `You died at age ${player.age}.`
+        text: `คุณเสียชีวิตเมื่ออายุ ${player.age} ปี`
       }
     ]
   }

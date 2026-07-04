@@ -24,10 +24,11 @@ export function createNewLife(name?: string): Player {
       parents: randomInt(40, 90),
       friends: 0
     },
+    actionsUsedThisYear: 0,
     log: [
       {
         age: 0,
-        text: `${resolvedName} was born.`
+        text: `${resolvedName} เกิดมาแล้ว`
       }
     ]
   }

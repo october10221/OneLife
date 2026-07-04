@@ -19,6 +19,7 @@ Responsibilities:
 - Render player stats.
 - Render current event.
 - Render choice buttons.
+- Render available yearly action buttons.
 - Render life log.
 - Call game engine functions through event handlers.
 
@@ -26,6 +27,7 @@ The UI should not:
 
 - Pick eligible events.
 - Calculate stat effects.
+- Apply yearly action effects.
 - Decide death.
 - Directly mutate player state.
 
@@ -36,8 +38,10 @@ Location: `src/game/engine`
 Responsibilities:
 
 - `ageUp`: increments age and coordinates yearly updates.
+- `educationProgress`: applies age-based education milestones.
 - `eventPicker`: filters and picks eligible events.
 - `applyChoice`: applies choice effects and appends logs.
+- `applyLifeAction`: applies yearly action effects and appends logs.
 - `death`: checks and marks death.
 - `random`: isolates random utilities.
 - Relationship and stat changes are applied through data-driven choice effects.
@@ -49,11 +53,12 @@ Location: `src/game/data`
 Responsibilities:
 
 - Event definitions.
+- Yearly action definitions.
 - Future static data such as jobs, names, school stages, and balancing tables.
 
-Events should stay easy to scan and edit.
+Events and actions should stay easy to scan and edit.
 
-Event choices can change core stats, money, and relationship values through plain effect objects.
+Event choices and yearly actions can change core stats, money, education, and relationship values through plain effect objects.
 
 ## Model Layer
 
@@ -81,13 +86,18 @@ Storage should not contain game rules.
 ## Data Flow
 
 ```txt
+Optional: click yearly action
+applyLifeAction(player, action)
+apply stat, money, education, and relationship effects
+save to localStorage
 Click Age +1
 ageUp(player, allEvents)
+apply education milestones
 new player state with pending event
 UI renders event
 click choice
 applyChoice(player, event, choice)
-apply stat, money, and relationship effects
+apply stat, money, education, and relationship effects
 new player state without pending event
 save to localStorage
 ```

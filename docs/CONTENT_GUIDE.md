@@ -30,7 +30,7 @@ Use direct, plain text.
 
 ## Language
 
-All player-facing event text must be written in Thai.
+All player-facing event and action text must be written in Thai.
 
 This includes:
 
@@ -38,6 +38,10 @@ This includes:
 - `description`
 - choice `label`
 - choice `resultText`
+- action `label`
+- action `description`
+- action `resultText`
+- life log text
 
 Keep proper nouns, brand names, character names, technical identifiers, and other explicit English names in English.
 

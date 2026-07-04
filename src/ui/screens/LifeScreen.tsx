@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import { ageUp } from '../../game/engine/ageUp'
 import { applyChoice } from '../../game/engine/applyChoice'
+import { applyLifeAction } from '../../game/engine/applyLifeAction'
+import { lifeActions } from '../../game/data/actions'
 import { allEvents } from '../../game/data/events'
 import { createNewLife } from '../../game/createNewLife'
-import type { Choice, Player } from '../../game/models'
+import type { Choice, LifeAction, Player } from '../../game/models'
 import { loadGame } from '../../storage/loadGame'
 import { clearSaveGame, saveGame } from '../../storage/saveGame'
 import { AgeButton } from '../components/AgeButton'
 import { EventCard } from '../components/EventCard'
+import { LifeActionsPanel } from '../components/LifeActionsPanel'
 import { LifeLogPanel } from '../components/LifeLogPanel'
 import { LifeSummaryPanel } from '../components/LifeSummaryPanel'
 import { StatsPanel } from '../components/StatsPanel'
@@ -28,6 +31,10 @@ export function LifeScreen() {
       if (current.pendingEvent === undefined) return current
       return applyChoice(current, current.pendingEvent, choice)
     })
+  }
+
+  function handleLifeAction(action: LifeAction) {
+    setPlayer(current => applyLifeAction(current, action))
   }
 
   function handleNewLife() {
@@ -54,15 +61,21 @@ export function LifeScreen() {
 
         <section className="main-column">
           {player.pendingEvent === undefined ? (
-            <section className="panel action-panel">
-              <h2>{player.alive ? 'Another year awaits.' : 'Life complete.'}</h2>
-              <p>
-                {player.alive
-                  ? 'Age up to see what happens next.'
-                  : 'Start a new life to play again.'}
-              </p>
-              <AgeButton disabled={!canAgeUp} onAgeUp={handleAgeUp} />
-            </section>
+            <>
+              {player.alive && (
+                <LifeActionsPanel actions={lifeActions} player={player} onAction={handleLifeAction} />
+              )}
+
+              <section className="panel action-panel">
+                <h2>{player.alive ? 'Another year awaits.' : 'Life complete.'}</h2>
+                <p>
+                  {player.alive
+                    ? 'Take actions or age up to see what happens next.'
+                    : 'Start a new life to play again.'}
+                </p>
+                <AgeButton disabled={!canAgeUp} onAgeUp={handleAgeUp} />
+              </section>
+            </>
           ) : (
             <EventCard event={player.pendingEvent} onChoose={handleChoice} />
           )}

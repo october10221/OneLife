@@ -1,7 +1,8 @@
 import type { Stats } from './Stats'
-import type { Relationships } from './Player'
+import type { EducationLevel, Relationships } from './Player'
 
 export type ChoiceEffects = Partial<Stats> & {
+  education?: EducationLevel
   money?: number
   relationships?: Partial<Relationships>
 }

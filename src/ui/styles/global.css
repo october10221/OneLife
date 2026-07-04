@@ -78,6 +78,24 @@ button:disabled {
   margin-top: 0;
 }
 
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel-heading h2,
+.panel-heading p {
+  margin: 0;
+}
+
+.panel-heading p {
+  color: #cbd5e1;
+  margin-top: 0.25rem;
+}
+
 .stats-panel p {
   display: flex;
   justify-content: space-between;
@@ -94,6 +112,25 @@ button:disabled {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1rem;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.action-grid button {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 96px;
+  text-align: left;
+}
+
+.action-grid span {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
 .primary-button {
@@ -144,6 +181,10 @@ button:disabled {
   }
 
   .layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-grid {
     grid-template-columns: 1fr;
   }
 

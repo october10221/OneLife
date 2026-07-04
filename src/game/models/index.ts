@@ -1,4 +1,5 @@
 export type { Choice, ChoiceEffects } from './Choice'
+export type { LifeAction, LifeActionTag } from './LifeAction'
 export type { LifeEvent, LifeEventTag } from './LifeEvent'
 export type { LifeLogEntry } from './LifeLog'
 export type { EducationLevel, Family, FamilyBackground, Player, Relationships } from './Player'

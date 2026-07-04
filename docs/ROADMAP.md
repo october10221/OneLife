@@ -9,6 +9,9 @@
 - Relationship effects from choices. Done.
 - Family profile at birth. Done.
 - Family events. Done.
+- Yearly player actions before aging up. Done.
+- Education milestones and education actions. Done.
+- College and Graduate education events. Done.
 - Life log. Done.
 - Death. Done.
 - Life summary after death. Done.
@@ -18,19 +21,21 @@
 
 - 50 to 100 events.
 - Better age phase balancing.
+- More education events and requirements.
 - Relationship events.
 - Career events.
 - Health events.
 - More family events across childhood, adulthood, and old age.
+- More yearly actions with age and career conditions.
 
 ## Phase 3: Systems
 
-- Education progression.
+- Education progression. Started.
 - Career progression.
 - Partner and family.
 - Diseases and recovery.
 - Personal finance.
-- Yearly player actions before aging up.
+- Action categories with cooldowns, costs, and unlocks.
 
 ## Phase 4: Polish
 

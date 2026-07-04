@@ -29,6 +29,7 @@ export type Player = Stats & {
   job?: string
   family: Family
   relationships: Relationships
+  actionsUsedThisYear: number
   pendingEvent?: LifeEvent
   log: LifeLogEntry[]
 }

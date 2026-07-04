@@ -11,6 +11,13 @@ const familyBackgroundLabels = {
   wealthy: 'Wealthy'
 }
 
+const educationLabels = {
+  none: 'None',
+  school: 'School',
+  college: 'College',
+  graduate: 'Graduate'
+}
+
 export function StatsPanel({ player }: StatsPanelProps) {
   return (
     <section className="panel stats-panel">
@@ -22,7 +29,7 @@ export function StatsPanel({ player }: StatsPanelProps) {
       <p>Intelligence: {player.intelligence}</p>
       <p>Looks: {player.looks}</p>
       <p>Money: {formatMoney(player.money)}</p>
-      <p>Education: {player.education}</p>
+      <p>Education: {educationLabels[player.education]}</p>
       <p>Job: {player.job ?? 'None'}</p>
       <p>Family: {familyBackgroundLabels[player.family.background]}</p>
       <p>Parents: {player.family.motherName} & {player.family.fatherName}</p>

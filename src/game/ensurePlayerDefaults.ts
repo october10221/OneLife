@@ -9,6 +9,7 @@ export function ensurePlayerDefaults(player: LoadedPlayer): Player {
   return {
     ...player,
     family: player.family ?? createFamily(),
+    actionsUsedThisYear: player.actionsUsedThisYear ?? 0,
     relationships: {
       parents: player.relationships?.parents ?? 50,
       friends: player.relationships?.friends ?? 0,

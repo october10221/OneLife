@@ -17,11 +17,13 @@ Create a playable MVP where the player can:
 7. Restart with a new life.
 8. Start with a basic family profile.
 9. See a compact life summary after death.
+10. Take limited yearly actions before aging up.
+11. Progress through school milestones and optional higher education.
 
 ## Architecture Boundaries
 
-- `src/game/engine`: age-up, event selection, choice application, death logic, random helpers.
-- `src/game/data`: event content and static game data, including family events.
+- `src/game/engine`: age-up, education milestones, event selection, choice application, death logic, random helpers.
+- `src/game/data`: event and action content plus static game data.
 - `src/game/models`: TypeScript types for player, family, relationships, events, choices, stats, and logs.
 - `src/ui`: React components and screens.
 - `src/storage`: localStorage save/load.
@@ -39,6 +41,10 @@ Create a playable MVP where the player can:
 8. Keep the MVP local-first unless explicitly asked otherwise.
 9. Event text shown to players must always be Thai, while proper nouns and explicit English names stay in English.
 10. Use relationship effects in event data instead of hard-coding relationship changes in React components.
+11. Yearly action text shown to players must follow the same Thai-language rule as events.
+12. Keep yearly action effects data-driven and apply them through the engine.
+13. Education changes should use effect objects or education milestone helpers, not React component logic.
+14. Life log text shown to players should be Thai while preserving proper nouns in English.
 
 ## Invariants
 
@@ -46,6 +52,7 @@ Create a playable MVP where the player can:
 - `health`, `happiness`, `intelligence`, and `looks` must stay between 0 and 100.
 - `money` can be negative.
 - `family` must exist on every loaded player.
+- `actionsUsedThisYear` resets to 0 after aging up.
 - A dead player cannot age up.
 - A player with a pending event cannot age up until a choice is selected.
 - The UI must not directly mutate player state.
