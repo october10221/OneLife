@@ -9,6 +9,7 @@ import { clearSaveGame, saveGame } from '../../storage/saveGame'
 import { AgeButton } from '../components/AgeButton'
 import { EventCard } from '../components/EventCard'
 import { LifeLogPanel } from '../components/LifeLogPanel'
+import { LifeSummaryPanel } from '../components/LifeSummaryPanel'
 import { StatsPanel } from '../components/StatsPanel'
 
 export function LifeScreen() {
@@ -65,6 +66,8 @@ export function LifeScreen() {
           ) : (
             <EventCard event={player.pendingEvent} onChoose={handleChoice} />
           )}
+
+          {!player.alive && <LifeSummaryPanel player={player} />}
 
           <LifeLogPanel entries={player.log} />
         </section>

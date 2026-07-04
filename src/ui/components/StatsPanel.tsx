@@ -5,6 +5,12 @@ type StatsPanelProps = {
   player: Player
 }
 
+const familyBackgroundLabels = {
+  modest: 'Modest',
+  stable: 'Stable',
+  wealthy: 'Wealthy'
+}
+
 export function StatsPanel({ player }: StatsPanelProps) {
   return (
     <section className="panel stats-panel">
@@ -18,6 +24,12 @@ export function StatsPanel({ player }: StatsPanelProps) {
       <p>Money: {formatMoney(player.money)}</p>
       <p>Education: {player.education}</p>
       <p>Job: {player.job ?? 'None'}</p>
+      <p>Family: {familyBackgroundLabels[player.family.background]}</p>
+      <p>Parents: {player.family.motherName} & {player.family.fatherName}</p>
+      <p>Siblings: {player.family.siblings.length === 0 ? 'None' : player.family.siblings.join(', ')}</p>
+      <p>Parent Bond: {player.relationships.parents}</p>
+      <p>Friends: {player.relationships.friends}</p>
+      <p>Partner: {player.relationships.partner ?? 'None'}</p>
     </section>
   )
 }

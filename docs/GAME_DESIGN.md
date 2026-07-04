@@ -20,6 +20,18 @@ Does the player want to click Age +1 again?
 
 Stats except money are clamped from 0 to 100.
 
+## Family and Relationships
+
+Each new life starts with a family background, parent names, and zero to two siblings.
+
+Relationship values currently track:
+
+- Parents.
+- Friends.
+- Partner, when a relationship starts.
+
+Choices may affect relationships as well as core stats and money. Family events should make the player feel rooted in a household before later systems add marriage, children, and legacy.
+
 ## Age Phases
 
 - 0 to 5: early childhood.
@@ -39,6 +51,8 @@ A good event should have:
 
 Avoid choices where one option is obviously always correct.
 
+Player-facing event text must be Thai. Proper nouns and explicit English names stay in English.
+
 ## MVP Death Rule
 
 The player dies when:
@@ -47,3 +61,7 @@ The player dies when:
 - Age exceeds the maximum natural age.
 
 Later versions may add disease, accidents, risky behavior, or legacy scoring.
+
+## Life Summary
+
+When a player dies, the UI shows a compact life summary with final age, money, education, career, family, and strongest stat.

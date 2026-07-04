@@ -40,6 +40,7 @@ Responsibilities:
 - `applyChoice`: applies choice effects and appends logs.
 - `death`: checks and marks death.
 - `random`: isolates random utilities.
+- Relationship and stat changes are applied through data-driven choice effects.
 
 ## Data Layer
 
@@ -52,6 +53,8 @@ Responsibilities:
 
 Events should stay easy to scan and edit.
 
+Event choices can change core stats, money, and relationship values through plain effect objects.
+
 ## Model Layer
 
 Location: `src/game/models`
@@ -59,7 +62,7 @@ Location: `src/game/models`
 Responsibilities:
 
 - Shared TypeScript contracts.
-- Player, event, choice, stats, and log types.
+- Player, family, relationship, event, choice, stats, and log types.
 
 Changing models can affect many files. Keep changes small.
 
@@ -84,6 +87,7 @@ new player state with pending event
 UI renders event
 click choice
 applyChoice(player, event, choice)
+apply stat, money, and relationship effects
 new player state without pending event
 save to localStorage
 ```

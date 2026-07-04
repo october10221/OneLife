@@ -2,13 +2,17 @@
 
 ## Phase 1: Playable Draft
 
-- New life.
-- Age up.
-- Random eligible events.
-- Choice effects.
-- Life log.
-- Death.
-- localStorage save/load.
+- New life. Done.
+- Age up. Done.
+- Random eligible events. Done.
+- Choice effects. Done.
+- Relationship effects from choices. Done.
+- Family profile at birth. Done.
+- Family events. Done.
+- Life log. Done.
+- Death. Done.
+- Life summary after death. Done.
+- localStorage save/load with default migration. Done.
 
 ## Phase 2: Content Depth
 
@@ -17,6 +21,7 @@
 - Relationship events.
 - Career events.
 - Health events.
+- More family events across childhood, adulthood, and old age.
 
 ## Phase 3: Systems
 
@@ -25,6 +30,7 @@
 - Partner and family.
 - Diseases and recovery.
 - Personal finance.
+- Yearly player actions before aging up.
 
 ## Phase 4: Polish
 

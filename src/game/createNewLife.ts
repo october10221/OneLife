@@ -1,10 +1,12 @@
 import type { Player } from './models'
 import { randomInt } from './engine/random'
+import { createFamily } from './createFamily'
 
 const defaultNames = ['Alex', 'Sam', 'Jordan', 'Taylor', 'Casey']
 
 export function createNewLife(name?: string): Player {
   const resolvedName = name?.trim() || defaultNames[randomInt(0, defaultNames.length - 1)]
+  const family = createFamily()
 
   return {
     id: crypto.randomUUID(),
@@ -17,6 +19,7 @@ export function createNewLife(name?: string): Player {
     looks: randomInt(35, 85),
     money: 0,
     education: 'none',
+    family,
     relationships: {
       parents: randomInt(40, 90),
       friends: 0

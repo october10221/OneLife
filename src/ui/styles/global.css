@@ -68,7 +68,7 @@ button:disabled {
 
 .panel {
   border: 1px solid #374151;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 1.25rem;
   background: #1f2937;
   box-shadow: 0 14px 40px rgb(0 0 0 / 20%);
@@ -83,6 +83,10 @@ button:disabled {
   justify-content: space-between;
   gap: 1rem;
   margin: 0.65rem 0;
+}
+
+.stats-panel p {
+  align-items: baseline;
 }
 
 .choice-list {
@@ -108,6 +112,27 @@ button:disabled {
   padding-left: 1.5rem;
 }
 
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.summary-grid p {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.summary-grid span {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.summary-grid strong {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 760px) {
   .app-shell {
     padding: 1rem;
@@ -119,6 +144,10 @@ button:disabled {
   }
 
   .layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
     grid-template-columns: 1fr;
   }
 }

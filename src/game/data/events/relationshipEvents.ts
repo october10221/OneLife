@@ -14,13 +14,13 @@ export const relationshipEvents: LifeEvent[] = [
         id: 'catch_up',
         label: 'คุยกันจริงจัง',
         resultText: 'คุณได้คุยกันอย่างอบอุ่นและรู้สึกผูกพันมากขึ้น',
-        effects: { happiness: 4 }
+        effects: { happiness: 4, relationships: { friends: 5 } }
       },
       {
         id: 'ignore_call',
         label: 'ไม่รับสาย',
         resultText: 'คุณไม่รับสายและใช้ชีวิตในวันนั้นต่อไป',
-        effects: { happiness: -1 }
+        effects: { happiness: -1, relationships: { friends: -2 } }
       }
     ]
   },
@@ -38,7 +38,7 @@ export const relationshipEvents: LifeEvent[] = [
         id: 'say_yes',
         label: 'ตอบตกลง',
         resultText: 'เดตครั้งนั้นเป็นไปได้ดีกว่าที่คาดไว้',
-        effects: { happiness: 5, money: -40 }
+        effects: { happiness: 5, money: -40, relationships: { partner: 35 } }
       },
       {
         id: 'decline',

@@ -10,6 +10,15 @@ export type Relationships = {
   partner?: number
 }
 
+export type FamilyBackground = 'modest' | 'stable' | 'wealthy'
+
+export type Family = {
+  background: FamilyBackground
+  motherName: string
+  fatherName: string
+  siblings: string[]
+}
+
 export type Player = Stats & {
   id: string
   name: string
@@ -18,6 +27,7 @@ export type Player = Stats & {
   money: number
   education: EducationLevel
   job?: string
+  family: Family
   relationships: Relationships
   pendingEvent?: LifeEvent
   log: LifeLogEntry[]

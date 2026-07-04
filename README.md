@@ -4,6 +4,8 @@ A Life Simulation Text-Based RPG built with React, TypeScript, and Vite.
 
 The player ages up year by year, receives life events, chooses actions, changes stats, and builds a life log until death.
 
+The current draft includes a basic family profile, relationship effects, family events, local saves, and a compact life summary after death.
+
 ## Run Locally
 
 ```bash

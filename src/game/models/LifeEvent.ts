@@ -5,6 +5,7 @@ export type LifeEventTag =
   | 'childhood'
   | 'school'
   | 'career'
+  | 'family'
   | 'relationship'
   | 'health'
   | 'money'

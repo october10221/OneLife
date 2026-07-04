@@ -14,13 +14,13 @@ export const childhoodEvents: LifeEvent[] = [
         id: 'play_together',
         label: 'เล่นด้วยกัน',
         resultText: 'คุณใช้เวลาช่วงบ่ายเล่นด้วยกันและรู้สึกเหงาน้อยลง',
-        effects: { happiness: 6 }
+        effects: { happiness: 6, relationships: { friends: 8 } }
       },
       {
         id: 'stay_near_parents',
         label: 'อยู่ใกล้พ่อแม่',
         resultText: 'คุณอยู่ใกล้พ่อแม่และรู้สึกปลอดภัย',
-        effects: { happiness: 2 }
+        effects: { happiness: 2, relationships: { parents: 3 } }
       }
     ]
   },

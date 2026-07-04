@@ -15,12 +15,14 @@ Create a playable MVP where the player can:
 5. See stats and life log update.
 6. Die when health reaches zero or maximum age is exceeded.
 7. Restart with a new life.
+8. Start with a basic family profile.
+9. See a compact life summary after death.
 
 ## Architecture Boundaries
 
 - `src/game/engine`: age-up, event selection, choice application, death logic, random helpers.
-- `src/game/data`: event content and static game data.
-- `src/game/models`: TypeScript types.
+- `src/game/data`: event content and static game data, including family events.
+- `src/game/models`: TypeScript types for player, family, relationships, events, choices, stats, and logs.
 - `src/ui`: React components and screens.
 - `src/storage`: localStorage save/load.
 - `src/utils`: small generic helpers.
@@ -36,12 +38,14 @@ Create a playable MVP where the player can:
 7. Add systems only when repeated logic exists.
 8. Keep the MVP local-first unless explicitly asked otherwise.
 9. Event text shown to players must always be Thai, while proper nouns and explicit English names stay in English.
+10. Use relationship effects in event data instead of hard-coding relationship changes in React components.
 
 ## Invariants
 
 - `age` must be greater than or equal to 0.
 - `health`, `happiness`, `intelligence`, and `looks` must stay between 0 and 100.
 - `money` can be negative.
+- `family` must exist on every loaded player.
 - A dead player cannot age up.
 - A player with a pending event cannot age up until a choice is selected.
 - The UI must not directly mutate player state.
