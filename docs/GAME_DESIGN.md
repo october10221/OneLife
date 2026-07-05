@@ -112,6 +112,18 @@ Current action types:
 
 Actions should create agency without replacing random life events. They should be useful but small enough that aging up and reacting to events remains the main loop.
 
+The menu is organized, not exhaustive:
+
+- Every action has a **category** (การเรียน, สุขภาพ, ครอบครัว, สังคม, การงาน, การเงิน)
+  rendered as tabs; only categories with at least one available action appear.
+- **Ineligible actions are hidden, never shown disabled** — a child sees a handful of
+  buttons, an adult investor sees the finance tab fill up. The menu evolves with the life.
+- **Cooldowns** (`cooldownYears`) let stronger actions exist without spam: ตรวจสุขภาพ (1),
+  เที่ยวกลางคืน (1), ทริปใหญ่พักผ่อน (3), ซ้อมวงเก่า (2), ลงวิ่งการกุศล (2),
+  บวชเรียนระยะสั้น (10). Last-used ages live in `actionLastUsed` on the player.
+- **Unlocks** gate actions by age, money, education (รับสอนพิเศษ), gender (บวช),
+  trait (ลงวิ่ง — athletic), and story flags (ซ้อมวงเก่า — `music_band`).
+
 ## Careers
 
 Five careers, each a ladder of Thai-titled levels with yearly salaries paid on age-up:
@@ -218,6 +230,20 @@ The player dies when:
 - Age exceeds the maximum natural age.
 
 Later versions may add disease, accidents, risky behavior, or legacy scoring.
+
+## Hall of Fame (cross-run memory)
+
+Every finished life is archived as a compact record and browsable from the header at any
+time. The hall answers two questions:
+
+- **"ชีวิตที่ผ่านมาแต่ละคนเป็นคนแบบไหน"** — each card shows the life's persona verdict,
+  rating/score, final career, partner, goal tally, cause of death, and earned titles.
+- **"โดยรวมแล้วคุณเล่นยังไง"** — aggregate stats: lives lived, average and longest age,
+  best score, richest life, the persona you become most often, your most common cause of
+  death, and unique achievements collected across all runs.
+
+By owner decision the game is single-life with no sharing/export — the hall is a private
+trophy shelf, not a social feature.
 
 ## Life Summary (End-of-life payoff)
 

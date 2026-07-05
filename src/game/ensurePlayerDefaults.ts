@@ -25,6 +25,7 @@ export function ensurePlayerDefaults(player: LoadedPlayer): Player {
     job: typeof player.job === 'string' ? createPlayerJob('office') : player.job,
     family: player.family ?? createFamily(),
     actionsUsedThisYear: player.actionsUsedThisYear ?? 0,
+    actionLastUsed: player.actionLastUsed ?? {},
     flags: player.flags ?? {},
     gender: player.gender ?? rollGender(),
     traits: player.traits ?? [],

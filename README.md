@@ -8,8 +8,12 @@ The current build includes: birth identity (chosen gender + rolled traits that b
 and event odds), player-picked life goals with latched progress, a flag system powering
 multi-decade event chains (first love, friend betrayal, midnight racer, family secret,
 and more), ~76 Thai-language events across all age phases, 12 yearly actions, a family
-profile, relationship effects, education progression, local saves with migration, and a
-life summary with goal tally after death.
+profile, relationship effects, education progression, 3 local save slots with migration,
+a life summary with goal tally after death, a Hall of Fame archiving every finished
+life with cross-run statistics and per-life persona verdicts, and a mobile-friendly UI.
+
+The roadmap in `docs/ROADMAP.md` is fully implemented (4.2 generational play was cut by
+design — the game is intentionally single-life).
 
 ## Run Locally
 

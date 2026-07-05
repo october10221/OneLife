@@ -73,8 +73,10 @@ Create a playable life sim where the player can:
 - `family` must exist on every loaded player.
 - `flags`, `traits`, `goals`, and `gender` must exist on every loaded player
   (`ensurePlayerDefaults` fills them for old saves: `{}`, `[]`, `[]`, random gender).
-- `npcs`, `assets`, `investments`, `conditions`, and `stress` must exist on every loaded
-  player (defaults: `{}`, `[]`, zeroed portfolio, `[]`, `0`).
+- `npcs`, `assets`, `investments`, `conditions`, `stress`, and `actionLastUsed` must
+  exist on every loaded player (defaults: `{}`, `[]`, zeroed portfolio, `[]`, `0`, `{}`).
+- Every yearly action declares a `category`; the actions panel hides ineligible actions
+  and never re-implements eligibility — it calls `isActionEligible`.
 - `stress` stays between 0 and 100. Conditions are inflicted and cured only through
   `effects.conditions`.
 - `actionsUsedThisYear` resets to 0 after aging up.

@@ -61,6 +61,7 @@ export function createNewLife(name?: string, gender?: Gender, goals?: GoalId[]):
     conditions: [],
     stress: 0,
     actionsUsedThisYear: 0,
+    actionLastUsed: {},
     flags: {},
     goals: createPlayerGoals(resolvedGoals),
     log: [

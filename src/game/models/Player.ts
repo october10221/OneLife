@@ -46,6 +46,7 @@ export type Player = Stats & {
   partnerProfile?: PartnerProfile
   npcs: PlayerNpcs
   actionsUsedThisYear: number
+  actionLastUsed: Record<string, number>
   flags: PlayerFlags
   goals: PlayerGoal[]
   conditions: ConditionId[]

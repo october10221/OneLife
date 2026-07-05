@@ -5,13 +5,17 @@ import { applyLifeAction } from '../../game/engine/applyLifeAction'
 import { lifeActions } from '../../game/data/actions'
 import { allEvents } from '../../game/data/events'
 import { createNewLife } from '../../game/createNewLife'
-import type { Choice, Gender, GoalId, LifeAction, Player } from '../../game/models'
+import { createLifeRecord } from '../../game/engine/lifeVerdict'
+import type { Choice, Gender, GoalId, LifeAction, LifeRecord, Player } from '../../game/models'
 import { loadGame } from '../../storage/loadGame'
-import { clearSaveGame, saveGame } from '../../storage/saveGame'
+import { clearSaveGame, getActiveSlot, saveGame, setActiveSlot } from '../../storage/saveGame'
+import { SAVE_SLOTS, type SaveSlot } from '../../storage/storageKeys'
+import { archiveLifeRecord, loadHallOfFame } from '../../storage/hallOfFame'
 import { AgeButton } from '../components/AgeButton'
 import { EventCard } from '../components/EventCard'
 import { GoalPickerPanel } from '../components/GoalPickerPanel'
 import { GoalsPanel } from '../components/GoalsPanel'
+import { HallOfFamePanel } from '../components/HallOfFamePanel'
 import { LifeActionsPanel } from '../components/LifeActionsPanel'
 import { LifeLogPanel } from '../components/LifeLogPanel'
 import { LifeSummaryPanel } from '../components/LifeSummaryPanel'
@@ -22,12 +26,21 @@ type NewLifeSetup =
   | { step: 'goals'; gender?: Gender }
 
 export function LifeScreen() {
-  const [player, setPlayer] = useState<Player>(() => loadGame() ?? createNewLife())
+  const [slot, setSlot] = useState<SaveSlot>(() => getActiveSlot())
+  const [player, setPlayer] = useState<Player>(() => loadGame(getActiveSlot()) ?? createNewLife())
   const [setup, setSetup] = useState<NewLifeSetup | undefined>(undefined)
   const [selectedGoals, setSelectedGoals] = useState<GoalId[]>([])
+  const [hallRecords, setHallRecords] = useState<LifeRecord[]>(() => loadHallOfFame())
+  const [showHall, setShowHall] = useState(false)
 
   useEffect(() => {
-    saveGame(player)
+    saveGame(player, slot)
+  }, [player, slot])
+
+  useEffect(() => {
+    if (!player.alive) {
+      setHallRecords(archiveLifeRecord(createLifeRecord(player)))
+    }
   }, [player])
 
   function handleAgeUp() {
@@ -58,7 +71,7 @@ export function LifeScreen() {
 
   function handleStartLife(goals?: GoalId[]) {
     if (setup?.step !== 'goals') return
-    clearSaveGame()
+    clearSaveGame(slot)
     setPlayer(createNewLife(undefined, setup.gender, goals))
     setSetup(undefined)
     setSelectedGoals([])
@@ -69,6 +82,16 @@ export function LifeScreen() {
     setSelectedGoals([])
   }
 
+  function handleSwitchSlot(nextSlot: SaveSlot) {
+    if (nextSlot === slot) return
+    setActiveSlot(nextSlot)
+    setSlot(nextSlot)
+    setPlayer(loadGame(nextSlot) ?? createNewLife())
+    setSetup(undefined)
+    setSelectedGoals([])
+    setShowHall(false)
+  }
+
   const canAgeUp = player.alive && player.pendingEvent === undefined
 
   return (
@@ -76,7 +99,7 @@ export function LifeScreen() {
       <header className="hero">
         <div>
           <h1>One Life</h1>
-          <p>A minimal local-first life simulator prototype.</p>
+          <p>หนึ่งชีวิต หลายทางเลือก — ทุกการตัดสินใจมีราคาของมัน</p>
         </div>
         {setup?.step === 'gender' ? (
           <div className="gender-picker">
@@ -94,9 +117,26 @@ export function LifeScreen() {
             </button>
           </div>
         ) : (
-          <button type="button" onClick={() => setSetup({ step: 'gender' })} disabled={setup !== undefined}>
-            New Life
-          </button>
+          <div className="hero-buttons">
+            <div className="slot-picker">
+              {SAVE_SLOTS.map(saveSlot => (
+                <button
+                  key={saveSlot}
+                  type="button"
+                  className={saveSlot === slot ? 'slot-button active' : 'slot-button'}
+                  onClick={() => handleSwitchSlot(saveSlot)}
+                >
+                  Slot {saveSlot}
+                </button>
+              ))}
+            </div>
+            <button type="button" onClick={() => setShowHall(current => !current)}>
+              หอเกียรติยศ{hallRecords.length > 0 ? ` (${hallRecords.length})` : ''}
+            </button>
+            <button type="button" onClick={() => setSetup({ step: 'gender' })} disabled={setup !== undefined}>
+              New Life
+            </button>
+          </div>
         )}
       </header>
 
@@ -107,7 +147,9 @@ export function LifeScreen() {
         </div>
 
         <section className="main-column">
-          {setup?.step === 'goals' ? (
+          {showHall ? (
+            <HallOfFamePanel records={hallRecords} onClose={() => setShowHall(false)} />
+          ) : setup?.step === 'goals' ? (
             <GoalPickerPanel
               selected={selectedGoals}
               onToggle={handleToggleGoal}

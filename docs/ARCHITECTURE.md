@@ -47,7 +47,9 @@ Responsibilities:
   weight = `(event.weight ?? 1) × trait multiplier`.
 - `applyChoice`: resolves a weighted random outcome when the choice has `outcomes`,
   applies the resulting effects, appends logs, updates goal progress.
-- `applyLifeAction`: applies yearly action effects, appends logs, updates goal progress.
+- `applyLifeAction`: applies yearly action effects, appends logs, updates goal progress,
+  and records the action's use in `actionLastUsed`. `isActionEligible` additionally
+  enforces per-action cooldowns (`cooldownYears`).
 - `applyEffects`: single place where stat/money/education/relationship/flag effects land.
 - `flags`: `hasFlag` helper used by content `condition` functions.
 - `traits`: `rollTraits` (1–2 non-conflicting traits at birth), `hasTrait`,
@@ -129,9 +131,11 @@ Location: `src/storage`
 
 Responsibilities:
 
-- Save game to localStorage.
-- Load game from localStorage.
-- Clear current save.
+- Save/load/clear the game across 3 save slots (`SaveSlot = 1 | 2 | 3`). Slot 1 uses the
+  legacy key so pre-slot saves load unchanged; the active slot persists in its own key.
+- Hall of Fame (`hallOfFame.ts`, own key): load/append `LifeRecord` snapshots of finished
+  lives — newest first, deduped by player id, capped at 50. Records are built by
+  `createLifeRecord` in the engine; the UI archives one automatically when a life ends.
 
 Storage should not contain game rules.
 

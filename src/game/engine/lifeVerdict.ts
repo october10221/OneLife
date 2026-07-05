@@ -1,6 +1,7 @@
-import type { AchievementDefinition, LifePersona, LifeRating, Player } from '../models'
+import type { AchievementDefinition, LifePersona, LifeRating, LifeRecord, Player } from '../models'
 import { achievementDefinitions } from '../data/achievements'
 import { personaDefinitions } from '../data/personas'
+import { getCareerTitle } from './careerProgress'
 import { getNetWorth } from './finance'
 
 export function getEarnedAchievements(player: Player): AchievementDefinition[] {
@@ -29,6 +30,31 @@ export function calculateLifeScore(player: Player): LifeRating {
   if (score >= 470) return { score, rating: 'ชีวิตที่มั่นคงงดงาม' }
   if (score >= 320) return { score, rating: 'ชีวิตธรรมดาที่มีความหมาย' }
   return { score, rating: 'ชีวิตที่ผ่านไปอย่างเงียบงัน' }
+}
+
+export function createLifeRecord(player: Player): LifeRecord {
+  const persona = getLifePersona(player)
+  const { score, rating } = calculateLifeScore(player)
+
+  return {
+    id: player.id,
+    name: player.name,
+    gender: player.gender,
+    traits: player.traits,
+    education: player.education,
+    diedAtAge: player.age,
+    causeOfDeath: player.causeOfDeath ?? 'ไม่ทราบสาเหตุ',
+    personaTitle: persona.title,
+    personaDescription: persona.description,
+    rating,
+    score,
+    netWorth: getNetWorth(player),
+    careerTitle: player.job === undefined ? undefined : getCareerTitle(player.job),
+    partnerName: player.partnerProfile?.name,
+    achievements: getEarnedAchievements(player).map(achievement => achievement.label),
+    goalsAchieved: player.goals.filter(goal => goal.achievedAtAge !== undefined).length,
+    goalsTotal: player.goals.length
+  }
 }
 
 export function getLifePersona(player: Player): LifePersona {

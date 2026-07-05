@@ -137,6 +137,11 @@ systems into things with names, ladders, and arcs.
 - **Goal:** money becomes a resource to manage over a lifetime, not a single counter.
 
 ### 3.6 Action system depth — Pillar: Identity
+- **Status:** Done. (Every action has a category — เรียน/สุขภาพ/ครอบครัว/สังคม/การงาน/
+  การเงิน — shown as tabs in a redesigned panel that hides ineligible actions entirely
+  instead of rendering 30 disabled buttons; per-action cooldowns tracked via
+  `actionLastUsed` with on-button hints; 5 new gated actions demonstrating unlocks by
+  gender, education, trait, and story flag.)
 - **Feature:** action categories with cooldowns, costs, and unlocks gated by age, career,
   education, and traits.
 - **Goal:** the yearly-action menu evolves as the life does.
@@ -164,11 +169,21 @@ systems into things with names, ladders, and arcs.
 - **Goal:** the strongest replay driver — a life becomes a dynasty.
 
 ### 4.3 Meta & sharing — Pillar: Legacy
+- **Status:** Done — with sharing cut by owner decision (2026-07-06); no share card or
+  export. Shipped: a Hall of Fame archiving every finished life (compact `LifeRecord`
+  snapshot at death, capped at 50, id-deduped, own localStorage key), per-life verdicts
+  ("อยู่ถึง X ปี — คือนักคิดผู้เป็นคนของครอบครัว"), and cross-run statistics: lives
+  lived, average/longest age, best score, richest life, most-common persona and cause of
+  death, unique achievements collected.
 - **Feature:** a shareable life-summary card, a hall of fame of past lives, and
   cross-life statistics/records.
 - **Goal:** compare runs and show off the wildest ones.
 
 ### 4.4 Presentation
+- **Status:** Done. (3 save slots with a header switcher — slot 1 keeps the legacy key so
+  existing saves just work; active slot persists; mobile CSS pass: single-column layouts,
+  44px touch targets, tighter hero/panels; life log capped at 150 visible entries in a
+  scrollable list with an "…and N earlier events" note; Thai hero subtitle.)
 - **Feature:** improved mobile UI, multiple save slots, and general polish.
 - **Goal:** the game is pleasant to play in long sessions on any device.
 
