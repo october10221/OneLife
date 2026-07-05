@@ -5,6 +5,7 @@ export type ChoiceEffects = Partial<Stats> & {
   education?: EducationLevel
   money?: number
   relationships?: Partial<Relationships>
+  flags?: Record<string, boolean>
 }
 
 export type Choice = {

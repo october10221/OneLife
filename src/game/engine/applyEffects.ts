@@ -1,11 +1,24 @@
-import type { ChoiceEffects, Player } from '../models'
+import type { ChoiceEffects, Player, PlayerFlags } from '../models'
 import { clampPlayerStats } from './playerStats'
+
+function applyFlagEffects(flags: PlayerFlags, flagEffects: Record<string, boolean>): PlayerFlags {
+  const nextFlags = { ...flags }
+  for (const [flag, value] of Object.entries(flagEffects)) {
+    if (value) {
+      nextFlags[flag] = true
+    } else {
+      delete nextFlags[flag]
+    }
+  }
+  return nextFlags
+}
 
 export function applyEffectsToPlayer(player: Player, effects: ChoiceEffects): Player {
   const relationshipEffects = effects.relationships ?? {}
 
   return clampPlayerStats({
     ...player,
+    flags: effects.flags === undefined ? player.flags : applyFlagEffects(player.flags, effects.flags),
     health: player.health + (effects.health ?? 0),
     happiness: player.happiness + (effects.happiness ?? 0),
     intelligence: player.intelligence + (effects.intelligence ?? 0),

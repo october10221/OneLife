@@ -20,6 +20,49 @@ Does the player want to click Age +1 again?
 
 Stats except money are clamped from 0 to 100.
 
+## Birth Identity
+
+Every new life starts distinct:
+
+- **Gender** — the player chooses male, female, or random on the New Life flow.
+  Default names are picked per gender. Content may condition on `player.gender`
+  (e.g. military draft lottery for men).
+- **Traits** — 1–2 traits are rolled at birth from six definitions: หัวไว (bright),
+  มีเสน่ห์ (charismatic), แข็งแรง (athletic), ขี้โรค (frail), ดวงดี (lucky),
+  ดวงซวย (unlucky). Conflicting pairs (athletic↔frail, lucky↔unlucky) never roll
+  together. Each trait biases starting stats and multiplies event weights per tag
+  (e.g. frail makes health events 1.5× more likely, athletic 0.7×).
+
+Traits are visible in the stats panel and mentioned in the birth log. They are rolled,
+not chosen — identity is dealt, goals are picked.
+
+## Life Goals
+
+On the New Life flow (after gender) the player picks 1–3 goals from 8, or rolls
+2 random ones. Goals give a target beyond "don't die":
+
+- เรียนจบขั้นสูงสุด (graduate), มีคู่รักที่ผูกพัน (partner ≥ 50), มีเงินเก็บก้อนโต
+  (money ≥ 100k), อายุยืนถึง 80, เพื่อนสนิทแน่นแฟ้น (friends ≥ 80), ผูกพันกับครอบครัว
+  (parents ≥ 80 at 30+), สุขภาพดีตอนอายุ 60 (health ≥ 70 at 60+), ได้ขึ้นเวทีเป็นนักดนตรี
+  (via the music event chain).
+
+Progress latches: once achieved (logged with the age), a goal never un-achieves even if
+the stat later drops. The death summary tallies achieved/total — this feeds the Phase 4
+end-of-life scoring.
+
+## Memory & Event Chains
+
+Choices can set or clear boolean flags on the player (`effects.flags`). Event and action
+`condition` functions read them with `hasFlag`. This turns isolated events into stories:
+
+- A chain is 2–4 events linked by flags across age windows (e.g. เจอกีตาร์ตอนเด็ก →
+  ตั้งวงตอนมัธยม → ข้อเสนอเล่นประจำตอนโต).
+- Chain follow-ups get high weight (12–16) so they reliably fire once unlocked.
+- Every one-shot narrative event guards itself with a done-flag set by all choices.
+
+Current chains include: music, first love, sworn-friend betrayal, midnight racer,
+house fire, family secret, plus trait/flag payoffs (school athlete final, old wound).
+
 ## Family and Relationships
 
 Each new life starts with a family background, parent names, and zero to two siblings.
@@ -45,6 +88,11 @@ Current action types:
 - Family time: improves happiness and parent relationship.
 - Socialize: improves happiness and friendships.
 - Extra work: earns money when the player has a job, with health and happiness costs.
+- Night out (18–55): fun and friends at a money and health cost.
+- Risky invest (20+, needs savings): grows money with stress.
+- Make merit: trades money for happiness.
+- Extra tutoring (school years): intelligence for money and free time.
+- Annual checkup (40+): pays money to protect health.
 
 Actions should create agency without replacing random life events. They should be useful but small enough that aging up and reacting to events remains the main loop.
 
@@ -82,6 +130,18 @@ A good event should have:
 4. A result that updates the life log.
 
 Avoid choices where one option is obviously always correct.
+
+The content pool (~76 events) is balanced with a simulation harness (200 random lives):
+target is a high distinct-events-seen count per life and low repeats. Weight bands:
+
+- 2–4: rare dramatic events (jackpot, house fire, viral clip) — each life gets different ones.
+- 3–6: repeatable filler (flu, quiet year, found cash).
+- 6–10: common situational events.
+- 12–16: chain follow-ups and flag payoffs — near-guaranteed once unlocked.
+
+Stakes tuning: a player who reacts to low health (e.g. exercises) should comfortably
+reach old age; fully random play dies around 60. Dangerous choices must be survivable
+but felt.
 
 Player-facing event and action text must be Thai. Proper nouns and explicit English names stay in English.
 

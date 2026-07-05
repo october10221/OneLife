@@ -4,7 +4,12 @@ A Life Simulation Text-Based RPG built with React, TypeScript, and Vite.
 
 The player ages up year by year, receives life events, chooses actions, changes stats, and builds a life log until death.
 
-The current draft includes a basic family profile, relationship effects, family events, yearly actions, education progression, local saves, and a compact life summary after death.
+The current build includes: birth identity (chosen gender + rolled traits that bias stats
+and event odds), player-picked life goals with latched progress, a flag system powering
+multi-decade event chains (first love, friend betrayal, midnight racer, family secret,
+and more), ~76 Thai-language events across all age phases, 12 yearly actions, a family
+profile, relationship effects, education progression, local saves with migration, and a
+life summary with goal tally after death.
 
 ## Run Locally
 
@@ -22,15 +27,16 @@ npm run build
 ## Core Loop
 
 ```txt
-Create life
+Create life (pick gender, pick 1-3 life goals, traits are rolled)
 Take optional yearly actions
 Age +1
-Pick eligible event
+Pick eligible event (filtered by age/conditions/flags, weighted by traits)
 Choose an option
-Apply stat, education, relationship, and money effects
+Apply stat, education, relationship, money, and flag effects
+Update goal progress
 Append life log
 Save to localStorage
-Repeat until death
+Repeat until death, then see the life summary and goal tally
 ```
 
 ## Project Boundaries

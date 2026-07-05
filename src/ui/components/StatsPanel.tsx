@@ -1,4 +1,5 @@
 import type { Player } from '../../game/models'
+import { traitDefinitions } from '../../game/data/traits'
 import { formatMoney } from '../../utils/formatMoney'
 
 type StatsPanelProps = {
@@ -22,6 +23,8 @@ export function StatsPanel({ player }: StatsPanelProps) {
   return (
     <section className="panel stats-panel">
       <h2>{player.name}</h2>
+      <p>Gender: {player.gender === 'male' ? 'Male' : 'Female'}</p>
+      <p>Traits: {player.traits.length === 0 ? 'None' : player.traits.map(id => traitDefinitions[id].label).join(', ')}</p>
       <p>Age: {player.age}</p>
       <p>Status: {player.alive ? 'Alive' : 'Dead'}</p>
       <p>Health: {player.health}</p>

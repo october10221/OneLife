@@ -1,4 +1,5 @@
 import type { Player } from '../../game/models'
+import { goalDefinitions } from '../../game/data/goals'
 import { formatMoney } from '../../utils/formatMoney'
 
 type LifeSummaryPanelProps = {
@@ -37,6 +38,17 @@ export function LifeSummaryPanel({ player }: LifeSummaryPanelProps) {
           <span>Strongest stat</span>
           <strong>{getStrongestStat(player)}</strong>
         </p>
+        {player.goals.length > 0 && (
+          <p>
+            <span>เป้าหมายชีวิต</span>
+            <strong>
+              สำเร็จ {player.goals.filter(goal => goal.achievedAtAge !== undefined).length}/{player.goals.length} —{' '}
+              {player.goals
+                .map(goal => `${goal.achievedAtAge !== undefined ? '✓' : '✗'} ${goalDefinitions[goal.id].label}`)
+                .join(', ')}
+            </strong>
+          </p>
+        )}
       </div>
     </section>
   )

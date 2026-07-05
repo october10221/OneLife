@@ -2,6 +2,7 @@ import { MAX_ACTIONS_PER_YEAR } from '../constants'
 import type { LifeAction, Player } from '../models'
 import { applyEffectsToPlayer } from './applyEffects'
 import { markDead, shouldDie } from './death'
+import { updateGoalProgress } from './goals'
 
 export function isActionEligible(action: LifeAction, player: Player): boolean {
   if (!player.alive) return false
@@ -16,7 +17,7 @@ export function isActionEligible(action: LifeAction, player: Player): boolean {
 export function applyLifeAction(player: Player, action: LifeAction): Player {
   if (!isActionEligible(action, player)) return player
 
-  const nextPlayer = {
+  const nextPlayer = updateGoalProgress({
     ...applyEffectsToPlayer(player, action.effects),
     actionsUsedThisYear: player.actionsUsedThisYear + 1,
     log: [
@@ -26,7 +27,7 @@ export function applyLifeAction(player: Player, action: LifeAction): Player {
         text: action.resultText
       }
     ]
-  }
+  })
 
   if (shouldDie(nextPlayer)) {
     return markDead(nextPlayer)

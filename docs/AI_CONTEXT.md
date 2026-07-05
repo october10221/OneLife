@@ -6,7 +6,7 @@ It is inspired by the life simulator genre, but all content, names, UI, and even
 
 ## Current Goal
 
-Create a playable MVP where the player can:
+Create a playable life sim where the player can:
 
 1. Start a new life.
 2. Age up one year at a time.
@@ -19,6 +19,12 @@ Create a playable MVP where the player can:
 9. See a compact life summary after death.
 10. Take limited yearly actions before aging up.
 11. Progress through school milestones and optional higher education.
+12. Choose a gender (male/female/random) when starting a new life.
+13. Be born with 1–2 rolled traits that bias starting stats and event weights.
+14. Pick 1–3 life goals (or roll random ones) whose progress latches and is
+    tallied in the death summary.
+15. Experience flag-driven event chains where a choice early in life unlocks
+    follow-up events decades later.
 
 ## Architecture Boundaries
 
@@ -45,6 +51,14 @@ Create a playable MVP where the player can:
 12. Keep yearly action effects data-driven and apply them through the engine.
 13. Education changes should use effect objects or education milestone helpers, not React component logic.
 14. Life log text shown to players should be Thai while preserving proper nouns in English.
+15. Flags are set/cleared only through choice or action `effects.flags` and read through
+    `hasFlag` in event/action `condition` functions. Never mutate `player.flags` in UI code.
+16. One-shot narrative events must guard themselves with a done-flag set by every choice,
+    so they cannot fire twice in one life.
+17. Trait and goal behavior is data-driven: definitions live in `src/game/data/traits.ts`
+    and `src/game/data/goals.ts`; engine code reads them, UI only displays them.
+18. Goal progress is latched only by `updateGoalProgress` in the engine (called on age up,
+    after choices/actions, and on death). An achieved goal never becomes unachieved.
 
 ## Invariants
 
@@ -52,7 +66,11 @@ Create a playable MVP where the player can:
 - `health`, `happiness`, `intelligence`, and `looks` must stay between 0 and 100.
 - `money` can be negative.
 - `family` must exist on every loaded player.
+- `flags`, `traits`, `goals`, and `gender` must exist on every loaded player
+  (`ensurePlayerDefaults` fills them for old saves: `{}`, `[]`, `[]`, random gender).
 - `actionsUsedThisYear` resets to 0 after aging up.
 - A dead player cannot age up.
 - A player with a pending event cannot age up until a choice is selected.
 - The UI must not directly mutate player state.
+- Event ids are unique across all event files. Choice ids are unique within their event.
+- A `PlayerGoal.achievedAtAge`, once set, is never cleared.

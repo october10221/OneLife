@@ -73,5 +73,56 @@ export const lifeActions: LifeAction[] = [
     tags: ['career'],
     condition: player => player.job !== undefined,
     effects: { money: 1200, health: -2, happiness: -1 }
+  },
+  {
+    id: 'night_out',
+    label: 'ออกไปเที่ยวกลางคืน',
+    description: 'ปล่อยตัวปล่อยใจกับแสงสีและเสียงเพลงสักคืน',
+    resultText: 'คุณเต้นจนลืมเรื่องเครียดทั้งหมด กระเป๋าเบาลงและเช้าวันต่อมาหนักหัวนิดหน่อย',
+    minAge: 18,
+    maxAge: 55,
+    tags: ['social'],
+    effects: { happiness: 4, health: -2, money: -800, relationships: { friends: 3 } }
+  },
+  {
+    id: 'risky_invest',
+    label: 'ลงทุนความเสี่ยงสูง',
+    description: 'เอาเงินเก็บบางส่วนไปเสี่ยงในตลาดที่ขึ้นแรงลงแรง',
+    resultText: 'พอร์ตของคุณโตขึ้นในปีนี้ แลกกับหลายคืนที่นั่งเฝ้ากราฟจนเครียด',
+    minAge: 20,
+    maxAge: 70,
+    tags: ['career'],
+    condition: player => player.money >= 5000,
+    effects: { money: 2000, happiness: -2 }
+  },
+  {
+    id: 'make_merit',
+    label: 'ทำบุญ',
+    description: 'แบ่งเงินและเวลาไปช่วยเหลือคนอื่น',
+    resultText: 'คุณกลับจากทำบุญด้วยกระเป๋าที่เบาลงและใจที่เบากว่า',
+    minAge: 10,
+    maxAge: 95,
+    tags: ['social'],
+    effects: { money: -300, happiness: 3 }
+  },
+  {
+    id: 'extra_tutoring',
+    label: 'เรียนพิเศษ',
+    description: 'ลงคอร์สติวเข้มเพิ่มหลังเลิกเรียน',
+    resultText: 'คุณเข้าใจบทเรียนที่เคยงงในห้องมากขึ้น แม้จะเหนื่อยและเสียเวลาเล่น',
+    minAge: 10,
+    maxAge: 18,
+    tags: ['education'],
+    effects: { intelligence: 4, money: -500, happiness: -2 }
+  },
+  {
+    id: 'annual_checkup',
+    label: 'ตรวจสุขภาพประจำปี',
+    description: 'พบแพทย์เพื่อตรวจร่างกายก่อนที่อะไรจะสาย',
+    resultText: 'หมอปรับยาและคำแนะนำให้เหมาะกับวัย คุณรู้สึกอุ่นใจกับร่างกายตัวเองขึ้น',
+    minAge: 40,
+    maxAge: 95,
+    tags: ['health'],
+    effects: { money: -1000, health: 3 }
   }
 ]
