@@ -59,6 +59,11 @@ Create a playable life sim where the player can:
     and `src/game/data/goals.ts`; engine code reads them, UI only displays them.
 18. Goal progress is latched only by `updateGoalProgress` in the engine (called on age up,
     after choices/actions, and on death). An achieved goal never becomes unachieved.
+19. Random results use weighted `outcomes` on a choice, resolved inside `applyChoice`.
+    UI never rolls randomness; saves never hold an unresolved outcome.
+20. Prison time comes only from an `effects.prisonYears` value. While `prisonYearsLeft > 0`
+    the player still ages (health/happiness decay) but gets no events, no actions, and no
+    education milestones.
 
 ## Invariants
 
@@ -68,6 +73,10 @@ Create a playable life sim where the player can:
 - `family` must exist on every loaded player.
 - `flags`, `traits`, `goals`, and `gender` must exist on every loaded player
   (`ensurePlayerDefaults` fills them for old saves: `{}`, `[]`, `[]`, random gender).
+- `npcs`, `assets`, `investments`, `conditions`, and `stress` must exist on every loaded
+  player (defaults: `{}`, `[]`, zeroed portfolio, `[]`, `0`).
+- `stress` stays between 0 and 100. Conditions are inflicted and cured only through
+  `effects.conditions`.
 - `actionsUsedThisYear` resets to 0 after aging up.
 - A dead player cannot age up.
 - A player with a pending event cannot age up until a choice is selected.

@@ -70,6 +70,37 @@ export const schoolEvents: LifeEvent[] = [
     ]
   },
   {
+    id: 'school_eternal_rival',
+    title: 'ที่หนึ่งมีที่เดียว',
+    description: 'ผลสอบติดประกาศหน้าห้อง คะแนนคุณกับเด็กอีกคนเท่ากันเป๊ะ เขาเดินมายื่นมือให้พร้อมรอยยิ้มท้าทาย "เทอมหน้า ฉันจะไม่ยอมเสมอแล้วนะ"',
+    minAge: 10,
+    maxAge: 16,
+    weight: 8,
+    tags: ['school', 'relationship'],
+    condition: player => player.npcs.rival === undefined && player.intelligence >= 45,
+    choices: [
+      {
+        id: 'accept_rivalry',
+        label: 'จับมือแล้วรับคำท้า',
+        resultText: 'ตั้งแต่วันนั้นทุกคะแนนสอบกลายเป็นสนามแข่ง คุณไม่ชอบเขาเลย แต่ปฏิเสธไม่ได้ว่าเพราะเขา คุณถึงเก่งขึ้นทุกปี',
+        effects: {
+          intelligence: 4,
+          happiness: -1,
+          npcMeet: 'rival'
+        }
+      },
+      {
+        id: 'shrug_it_off',
+        label: 'ยิ้มแห้ง ๆ แล้วเดินหนี ไม่เอาด้วย',
+        resultText: 'คุณไม่อยากแข่งกับใคร ชีวิตสบายดี แค่บางทีตอนเห็นชื่อเขาบนประกาศเกียรติคุณ ใจมันขัด ๆ นิดหน่อย',
+        effects: {
+          happiness: 2,
+          intelligence: -1
+        }
+      }
+    ]
+  },
+  {
     id: 'school_first_crush',
     title: 'คนที่นั่งข้างหน้าต่าง',
     description: 'มีคนในห้องที่คุณแอบมองมาทั้งเทอม วันนี้เพื่อนดันไปบอกเขาว่าคุณมีอะไรจะพูด ทั้งห้องหันมามองคุณ',

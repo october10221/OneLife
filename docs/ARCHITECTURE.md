@@ -40,11 +40,13 @@ Location: `src/game/engine`
 Responsibilities:
 
 - `ageUp`: increments age and coordinates yearly updates (education milestones, goal
-  progress, death check, event pick).
+  progress, death check, event pick). If the player is imprisoned it runs a prison year
+  instead: decrement `prisonYearsLeft`, decay health/happiness, log in Thai, no event.
 - `educationProgress`: applies age-based education milestones.
 - `eventPicker`: filters eligible events (age window + `condition`) and picks one with
   weight = `(event.weight ?? 1) × trait multiplier`.
-- `applyChoice`: applies choice effects, appends logs, updates goal progress.
+- `applyChoice`: resolves a weighted random outcome when the choice has `outcomes`,
+  applies the resulting effects, appends logs, updates goal progress.
 - `applyLifeAction`: applies yearly action effects, appends logs, updates goal progress.
 - `applyEffects`: single place where stat/money/education/relationship/flag effects land.
 - `flags`: `hasFlag` helper used by content `condition` functions.
@@ -52,8 +54,34 @@ Responsibilities:
   `getTraitWeightMultiplier` for event weighting.
 - `goals`: `rollGoals`, `createPlayerGoals`, `updateGoalProgress` (latches
   `achievedAtAge`, appends Thai log line; idempotent).
-- `death`: checks and marks death; settles goal progress one last time before the
-  death log entry.
+- `people`: the named-character layer. `resolvePartnerProfile` handles the
+  `partnerStatus` effect ('dating' creates a named partner, 'breakup' clears both the
+  profile and the `relationships.partner` number, 'engaged'/'married' transition status);
+  `resolveNpcs` handles `npcMeet` (creates a named NPC in one of three slots:
+  childhoodFriend/rival/mentor) and `npcs` closeness deltas (clamped 0–100);
+  `getRelationshipLogEntries` diffs before/after and appends Thai log lines with names.
+- `wellness`: `hasCondition`, `getYearlyStressDrift` (job/debt/unemployment raise stress;
+  pets and close family lower it), `applyWellnessYear` (yearly condition taxes on
+  health/happiness/money + stress drift, clamped 0–100). Prison years add +5 stress in
+  the prison branch instead. Effects: `conditions` add/cure (flags pattern), `stress`
+  delta — resolved in `applyEffects`.
+- `finance`: `getYearlyExpenses` (cost of living from age 18 + asset upkeep),
+  `applyFinanceYear` (charges expenses, grants asset happiness, applies randomized
+  yearly investment returns — stock −15%..+25%, crypto −60%..+120% with a Thai log line
+  on big crypto swings), `getNetWorth` (money + portfolios + asset prices). Skipped
+  entirely during prison years. Effects: `assets` add/remove, `invest` buys from cash,
+  `investSellAll` liquidates a portfolio back to cash — all resolved in `applyEffects`.
+- `careerProgress`: `canApplyForCareer` (age/education/intelligence/flag requirements),
+  `applyCareerYear` (pays yearly salary, tracks tenure, rolls promotions with a Thai log),
+  `getCareerTitle`/`getYearlySalary`/`isAtCareerPeak`. A `prisonYears` effect strips the
+  job inside `applyEffects`.
+- `death`: checks and marks death with a named Thai cause (`causeOfDeath`); settles goal
+  progress one last time before the death log entry. Causes come from context: old age,
+  yearly health decay, the killing event's tags, overwork, or dying in prison.
+- `lifeVerdict`: read-only end-of-life evaluation — `getEarnedAchievements`,
+  `calculateLifeScore` (score + Thai rating tier), and `getLifePersona` (picks the top of
+  7 scored persona dimensions, blending a strong secondary into the title). Computed at
+  display time from flags/stats; nothing extra is stored in the save.
 - `random`: isolates random utilities.
 - Relationship and stat changes are applied through data-driven choice effects.
 
@@ -67,6 +95,11 @@ Responsibilities:
 - Yearly action definitions (`actions/`).
 - Trait definitions (`traits.ts`): label/description (Thai), stat bias at birth,
   per-tag event weight multipliers, conflict pairs.
+- Career definitions (`careers.ts`): Thai names, level ladders (title, yearly salary,
+  tenure and intelligence gates), and application requirements.
+- Asset definitions (`assets.ts`): Thai labels, price, yearly upkeep, yearly happiness.
+- Condition definitions (`conditions.ts`): Thai labels and yearly health/happiness/money
+  taxes for the five chronic conditions.
 - Goal definitions (`goals.ts`): label/description (Thai) and a `check(player)` predicate.
 - Future static data such as jobs, names, school stages, and balancing tables.
 

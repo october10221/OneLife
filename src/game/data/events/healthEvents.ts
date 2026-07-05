@@ -1,7 +1,412 @@
 import type { LifeEvent } from '../../models'
 import { hasFlag } from '../../engine/flags'
+import { hasCondition } from '../../engine/wellness'
 
 export const healthEvents: LifeEvent[] = [
+  {
+    id: 'health_bp_warning',
+    title: 'ตัวเลขบนใบผลตรวจ',
+    description: 'หมอวงกลมตัวเลขความดันบนใบผลตรวจสองรอบ "ยังไม่ถึงขั้นเป็นโรค แต่ถ้าใช้ชีวิตแบบเดิมต่อ ปีหน้าเรามาคุยกันเรื่องยา"',
+    minAge: 38,
+    maxAge: 55,
+    weight: 8,
+    tags: ['health'],
+    condition: player => !hasCondition(player, 'hypertension') && !hasFlag(player, 'bp_warning_done'),
+    choices: [
+      {
+        id: 'change_lifestyle',
+        label: 'เปลี่ยนชีวิตจริงจัง ลดเค็มออกกำลัง',
+        resultText: 'สามเดือนแรกทรมานที่สุด แต่ตัวเลขรอบถัดไปทำให้หมอยิ้ม และกางเกงเก่าที่ใส่ไม่ได้กลับมาใส่ได้อีกครั้ง',
+        effects: {
+          health: 3,
+          stress: -3,
+          happiness: -1,
+          flags: { bp_warning_done: true }
+        }
+      },
+      {
+        id: 'ignore_warning',
+        label: 'แค่เลขบนกระดาษ ชีวิตยังต้องกินต้องเที่ยว',
+        resultText: 'คุณใช้ชีวิตแบบเดิมต่อ',
+        effects: { flags: { bp_warning_done: true } },
+        outcomes: [
+          {
+            weight: 60,
+            resultText: 'ปีถัดมาตัวเลขทะลุเกณฑ์ หมอเขียนคำว่า "ความดันโลหิตสูง" ลงในประวัติ และคุณได้ถุงยาชุดแรกกลับบ้าน',
+            effects: {
+              conditions: { hypertension: true },
+              happiness: -3,
+              flags: { bp_warning_done: true }
+            }
+          },
+          {
+            weight: 40,
+            resultText: 'ร่างกายคุณใจดีกับคุณเกินคาด ตัวเลขทรงตัวมาได้อีกปี หมอส่ายหัวแล้วบอกว่า "ดวงดีไม่ใช่แผนสุขภาพนะ"',
+            effects: { flags: { bp_warning_done: true } }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'health_sugar_warning',
+    title: 'ของหวานแก้วโปรด',
+    description: 'ผลตรวจน้ำตาลในเลือดขึ้นเส้นเหลือง หมอถามถึงชาไข่มุกวันละแก้วกับข้าวเหนียวมะม่วงทุกสุดสัปดาห์ด้วยสีหน้ารู้ทัน',
+    minAge: 45,
+    maxAge: 70,
+    weight: 8,
+    tags: ['health'],
+    condition: player => !hasCondition(player, 'diabetes') && !hasFlag(player, 'sugar_warning_done'),
+    choices: [
+      {
+        id: 'cut_the_sugar',
+        label: 'หักดิบของหวานตั้งแต่วันนี้',
+        resultText: 'สัปดาห์แรกคุณฝันถึงชานมไข่มุก แต่พอสามเดือนผ่านไป ระดับน้ำตาลกลับมาปกติและลิ้นคุณเริ่มรู้จักรสหวานจากผลไม้อีกครั้ง',
+        effects: {
+          health: 2,
+          happiness: -2,
+          flags: { sugar_warning_done: true }
+        }
+      },
+      {
+        id: 'sweet_life',
+        label: 'ชีวิตไม่มีของหวานจะเรียกว่าชีวิตได้ไง',
+        resultText: 'คุณสั่งแก้วโปรดต่อไป',
+        effects: { flags: { sugar_warning_done: true } },
+        outcomes: [
+          {
+            weight: 65,
+            resultText: 'ปีถัดมาคำว่า "เบาหวาน" ถูกพิมพ์ลงในใบวินิจฉัย พร้อมตารางยาและรายจ่ายประจำที่จะอยู่กับคุณไปอีกนาน',
+            effects: {
+              conditions: { diabetes: true },
+              happiness: -4,
+              flags: { sugar_warning_done: true }
+            }
+          },
+          {
+            weight: 35,
+            resultText: 'ตัวเลขแกว่งอยู่เส้นเหลืองแต่ยังไม่ข้าม คุณรอดมาอีกปีพร้อมนิสัยเดิมครบถ้วน',
+            effects: { flags: { sugar_warning_done: true } }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'health_office_syndrome_onset',
+    title: 'อาการชาที่ปลายนิ้ว',
+    description: 'ช่วงนี้คอกับหลังของคุณตึงตลอดเวลา บางวันปลายนิ้วชาจนพิมพ์งานผิด เพื่อนร่วมงานบอกว่านี่คือสัญญาณคลาสสิกของออฟฟิศซินโดรม',
+    minAge: 28,
+    maxAge: 55,
+    weight: 8,
+    tags: ['health', 'career'],
+    condition: player =>
+      player.job !== undefined && !hasCondition(player, 'back_pain') && !hasFlag(player, 'office_syndrome_done'),
+    choices: [
+      {
+        id: 'fix_workspace',
+        label: 'ลงทุนเก้าอี้ดี ๆ และลุกยืดเส้นทุกชั่วโมง',
+        resultText: 'เก้าอี้ราคาเท่าเงินเดือนครึ่งเดือนกับนาฬิกาปลุกยืดเส้น กลายเป็นการลงทุนที่หลังของคุณขอบคุณไปอีกยี่สิบปี',
+        effects: {
+          money: -6000,
+          health: 2,
+          flags: { office_syndrome_done: true }
+        }
+      },
+      {
+        id: 'push_through_pain',
+        label: 'งานเยอะ ไว้หายเองแหละ',
+        resultText: 'คุณนวดคอสองทีแล้วก้มหน้าทำงานต่อ',
+        effects: { flags: { office_syndrome_done: true } },
+        outcomes: [
+          {
+            weight: 70,
+            resultText: 'หกเดือนต่อมาคุณตื่นมาพร้อมคอที่หันไม่ได้ หมอกายภาพดูฟิล์มแล้วบอกว่า "อยู่กันยาวนะครับเคสนี้"',
+            effects: {
+              conditions: { back_pain: true },
+              happiness: -3,
+              flags: { office_syndrome_done: true }
+            }
+          },
+          {
+            weight: 30,
+            resultText: 'อาการทุเลาไปเองอย่างน่าประหลาด ร่างกายวัยนี้ยังพอมีน้ำใจให้คุณอยู่บ้าง',
+            effects: { flags: { office_syndrome_done: true } }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'health_sleepless_nights',
+    title: 'ตีสามอีกแล้ว',
+    description: 'คุณจ้องเพดานมาสามชั่วโมง สมองเปิดเรื่องงาน เรื่องเงิน เรื่องทุกอย่างวนไปเหมือนไม่มีปุ่มปิด นี่คือคืนที่สี่ติดต่อกัน',
+    minAge: 25,
+    maxAge: 60,
+    weight: 10,
+    tags: ['health'],
+    condition: player =>
+      player.stress >= 50 && !hasCondition(player, 'insomnia') && !hasFlag(player, 'sleepless_done'),
+    choices: [
+      {
+        id: 'fix_sleep_habits',
+        label: 'จัดระเบียบชีวิตใหม่ งดจอก่อนนอน',
+        resultText: 'สองสัปดาห์ของวินัยเหล็กแลกกับการได้หลับก่อนเที่ยงคืนอีกครั้ง ความคิดในหัวเริ่มมีปุ่มหรี่เสียง',
+        effects: {
+          stress: -8,
+          health: 1,
+          flags: { sleepless_done: true }
+        }
+      },
+      {
+        id: 'coffee_and_grind',
+        label: 'กาแฟแก้วที่สามช่วยได้เสมอ',
+        resultText: 'คุณสู้ความง่วงด้วยคาเฟอีนและสู้ความตื่นด้วยความเหนื่อย วงจรนี้หมุนแน่นขึ้นเรื่อย ๆ จนกลายเป็นเรื่องปกติที่ไม่ปกติ',
+        effects: {
+          conditions: { insomnia: true },
+          intelligence: 1,
+          flags: { sleepless_done: true }
+        }
+      }
+    ]
+  },
+  {
+    id: 'health_burnout_breaking_point',
+    title: 'เช้าที่ลุกไม่ขึ้น',
+    description: 'เช้าวันจันทร์ คุณนั่งอยู่ขอบเตียงพร้อมชุดทำงานครบ แต่ร่างกายไม่ยอมลุก ไม่ใช่ขี้เกียจ ไม่ใช่ป่วยกาย — มันคือความว่างเปล่าที่สะสมมานานจนล้น',
+    minAge: 25,
+    maxAge: 55,
+    weight: 16,
+    tags: ['health', 'career'],
+    condition: player =>
+      player.stress >= 80 && player.job !== undefined && !hasCondition(player, 'burnout'),
+    choices: [
+      {
+        id: 'take_long_leave',
+        label: 'ยื่นลาพักยาวไม่รับเงินเดือน',
+        resultText: 'สามเดือนของการตื่นสายโดยไม่รู้สึกผิด ปลูกต้นไม้ และนั่งเฉย ๆ โดยไม่มีเดดไลน์ คุณค่อย ๆ ได้ยินเสียงตัวเองอีกครั้ง',
+        effects: {
+          money: -10000,
+          stress: -40,
+          happiness: 4
+        }
+      },
+      {
+        id: 'quit_everything',
+        label: 'ลาออก ชีวิตสำคัญกว่าตำแหน่ง',
+        resultText: 'อีเมลลาออกสั้นที่สุดที่คุณเคยเขียน เดินออกจากตึกวันสุดท้ายตัวเบาเหมือนวางกระเป๋าที่แบกมาสิบปี ข้างหน้าไม่มีแผน แต่มีอากาศหายใจ',
+        effects: {
+          career: 'none',
+          stress: -30,
+          happiness: 2
+        }
+      },
+      {
+        id: 'push_on_empty',
+        label: 'ฝืนลุกไปทำงาน ทุกคนก็เหนื่อยเหมือนกันทั้งนั้น',
+        resultText: 'คุณลากตัวเองไปออฟฟิศได้อีกหลายเดือน ทำงานด้วยโหมดอัตโนมัติ ยิ้มด้วยกล้ามเนื้อ จนวันหนึ่งความว่างเปล่านั้นกลายเป็นผู้อาศัยถาวร',
+        effects: {
+          conditions: { burnout: true },
+          happiness: -4
+        }
+      }
+    ]
+  },
+  {
+    id: 'health_burnout_recovery',
+    title: 'มือที่ยื่นมา',
+    description: 'เพื่อนสนิทสังเกตว่าคุณหายไปจากทุกวงสังสรรค์ วันนี้เขามายืนหน้าบ้านพร้อมนามบัตรนักจิตบำบัดที่เคยช่วยเขาไว้ "ลองดูสักครั้ง เพื่อฉันก็ได้"',
+    minAge: 25,
+    maxAge: 60,
+    weight: 14,
+    tags: ['health', 'relationship'],
+    condition: player => hasCondition(player, 'burnout'),
+    choices: [
+      {
+        id: 'start_therapy',
+        label: 'รับนามบัตรแล้วโทรนัดในวันนั้น',
+        resultText: 'สิบครั้งของการบำบัดสอนให้คุณรู้ว่าไฟที่มอดไม่ได้แปลว่าดับตลอดกาล วันที่คุณหัวเราะเสียงดังอีกครั้ง เพื่อนคนนั้นน้ำตาซึม',
+        effects: {
+          money: -8000,
+          conditions: { burnout: false },
+          stress: -25,
+          happiness: 5,
+          relationships: { friends: 8 },
+          flags: { condition_cured: true }
+        }
+      },
+      {
+        id: 'not_ready_yet',
+        label: '"ขอบใจ แต่เดี๋ยวมันก็ผ่านไปเอง"',
+        resultText: 'เพื่อนไม่เถียง แค่วางนามบัตรไว้บนโต๊ะ มันอยู่ตรงนั้นอีกหลายเดือน และทุกครั้งที่เห็น คุณรู้สึกทั้งรำคาญและอุ่นใจปนกัน',
+        effects: {
+          happiness: -2
+        }
+      }
+    ]
+  },
+  {
+    id: 'health_hypertension_program',
+    title: 'ทางเลือกที่โรงพยาบาล',
+    description: 'ความดันของคุณคุมไม่อยู่ด้วยยาอย่างเดียว หมอเสนอโปรแกรมปรับชีวิตเข้มข้นหกเดือน — แพงและเหนื่อย แต่มีโอกาสหลุดจากยาไปเลย',
+    minAge: 40,
+    maxAge: 75,
+    weight: 12,
+    tags: ['health'],
+    condition: player => hasCondition(player, 'hypertension'),
+    choices: [
+      {
+        id: 'commit_program',
+        label: 'เข้าโปรแกรมเต็มตัว',
+        resultText: 'หกเดือนของอาหารจืด ตารางวิ่ง และการชั่งน้ำหนักทุกเช้า จบลงด้วยประโยคที่รอมานาน "หยุดยาได้แล้วครับ"',
+        effects: {
+          money: -12000,
+          conditions: { hypertension: false },
+          health: 4,
+          flags: { condition_cured: true }
+        }
+      },
+      {
+        id: 'stay_on_meds',
+        label: 'กินยาไปเรื่อย ๆ ก็อยู่ได้',
+        resultText: 'ถุงยาประจำเดือนกลายเป็นสมาชิกถาวรของกระเป๋าคุณ มันจัดการอาการได้ แค่ไม่เคยจัดการต้นเหตุ',
+        effects: {
+          money: -1500,
+          happiness: -1
+        }
+      }
+    ]
+  },
+  {
+    id: 'health_diabetes_program',
+    title: 'คลาสเรียนของคนน้ำตาลสูง',
+    description: 'โรงพยาบาลเปิดโปรแกรมคุมเบาหวานแบบเข้มข้น มีนักโภชนาการประกบตัว หมอบอกว่าเคสระยะนี้ถ้าตั้งใจจริงมีสิทธิ์กลับมาปกติ',
+    minAge: 45,
+    maxAge: 80,
+    weight: 12,
+    tags: ['health'],
+    condition: player => hasCondition(player, 'diabetes'),
+    choices: [
+      {
+        id: 'full_commitment',
+        label: 'ทุ่มเต็มที่ตามโปรแกรม',
+        resultText: 'หนึ่งปีของตาชั่งอาหารและรองเท้าวิ่งคู่ใหม่ วันที่ผลเลือดกลับมาเขียวทั้งใบ คุณถ่ายรูปมันเก็บไว้เหมือนใบปริญญา',
+        effects: {
+          money: -15000,
+          conditions: { diabetes: false },
+          health: 5,
+          happiness: 3,
+          flags: { condition_cured: true }
+        }
+      },
+      {
+        id: 'manage_loosely',
+        label: 'คุมบ้างหลุดบ้างตามประสา',
+        resultText: 'บางเดือนดี บางเดือนพัง ตัวเลขแกว่งเหมือนอารมณ์คนคุม โรคยังอยู่และคุณสองคนก็เรียนรู้จะอยู่ด้วยกันแบบระแวง ๆ',
+        effects: {
+          health: -1,
+          happiness: 1
+        }
+      }
+    ]
+  },
+  {
+    id: 'health_physio_course',
+    title: 'คอร์สกายภาพสิบครั้ง',
+    description: 'อาการออฟฟิศซินโดรมของคุณถึงจุดที่นักกายภาพส่ายหัว เขาเสนอคอร์สรักษาสิบครั้งพร้อมการบ้านยืดเส้นทุกวัน "หายขาดได้ ถ้าคุณทำการบ้านจริง"',
+    minAge: 28,
+    maxAge: 65,
+    weight: 12,
+    tags: ['health'],
+    condition: player => hasCondition(player, 'back_pain'),
+    choices: [
+      {
+        id: 'complete_course',
+        label: 'ลงคอร์สและทำการบ้านครบทุกวัน',
+        resultText: 'สิบครั้งของการถูกดัดจนร้อง กับการบ้านที่น่าเบื่อที่สุดในชีวิต แลกกับเช้าวันแรกในรอบหลายปีที่ตื่นมาแล้วไม่ปวดอะไรเลย',
+        effects: {
+          money: -6000,
+          conditions: { back_pain: false },
+          health: 3,
+          flags: { condition_cured: true }
+        }
+      },
+      {
+        id: 'massage_when_bad',
+        label: 'ไปนวดเอาเฉพาะตอนอาการหนัก',
+        resultText: 'ร้านนวดประจำจำชื่อเล่นคุณได้แล้ว อาการดีขึ้นทีละสองสัปดาห์แล้วกลับมาใหม่ เหมือนเช่าความสบายเป็นรายเดือน',
+        effects: {
+          money: -1200,
+          happiness: 1
+        }
+      }
+    ]
+  },
+  {
+    id: 'health_sleep_clinic',
+    title: 'คลินิกความฝัน',
+    description: 'หลังนอนไม่หลับเรื้อรังมานาน คุณเจอคลินิกเฉพาะทางด้านการนอน มีโปรแกรมวิเคราะห์และบำบัดครบวงจร ราคาก็ครบวงจรเช่นกัน',
+    minAge: 25,
+    maxAge: 70,
+    weight: 12,
+    tags: ['health'],
+    condition: player => hasCondition(player, 'insomnia'),
+    choices: [
+      {
+        id: 'sleep_therapy',
+        label: 'เข้าโปรแกรมบำบัดการนอน',
+        resultText: 'พวกเขาสอนคุณตั้งแต่อุณหภูมิห้องยันวิธีวางความคิดก่อนนอน คืนแรกที่หลับยาวแปดชั่วโมง คุณตื่นมาน้ำตาคลอโดยไม่รู้ตัว',
+        effects: {
+          money: -7000,
+          conditions: { insomnia: false },
+          stress: -10,
+          health: 2,
+          flags: { condition_cured: true }
+        }
+      },
+      {
+        id: 'used_to_it',
+        label: 'ชินแล้ว ตีสามคือเวลาส่วนตัวของฉัน',
+        resultText: 'คุณเปลี่ยนคืนนอนไม่หลับให้เป็นเวลาดูซีรีส์และคิดเรื่องเก่า ๆ มันเกือบจะโรแมนติก ถ้าไม่นับขอบตากับความเบลอตอนบ่าย',
+        effects: {
+          happiness: 1,
+          health: -1
+        }
+      }
+    ]
+  },
+  {
+    id: 'health_first_therapy_visit',
+    title: 'ห้องที่มีแค่โซฟากับกล่องทิชชู่',
+    description: 'ช่วงนี้ข้างในคุณหนักจนสังเกตได้เอง คุณเปิดหน้าจองคิวนักจิตวิทยาค้างไว้สามวันแล้ว นิ้วลอยอยู่เหนือปุ่มยืนยันนัด',
+    minAge: 20,
+    maxAge: 60,
+    weight: 10,
+    tags: ['health'],
+    condition: player => player.stress >= 65 && !hasFlag(player, 'first_therapy_done'),
+    choices: [
+      {
+        id: 'book_session',
+        label: 'กดยืนยันนัด',
+        resultText: 'ห้าสิบนาทีแรกคุณพูดมากกว่าที่พูดกับใครมาทั้งปี ไม่มีเวทมนตร์ ไม่มีคำตัดสิน มีแค่คนที่ฟังจริง ๆ และมันเปลี่ยนอะไรบางอย่าง',
+        effects: {
+          money: -2500,
+          stress: -20,
+          happiness: 4,
+          flags: { first_therapy_done: true }
+        }
+      },
+      {
+        id: 'close_the_tab',
+        label: 'ปิดหน้าจอ ยังไม่พร้อมเล่าให้คนแปลกหน้าฟัง',
+        resultText: 'คุณบอกตัวเองว่าจัดการเองได้เหมือนทุกครั้ง หน้าจองคิวนั้นยังอยู่ในประวัติเบราว์เซอร์ รอวันที่คุณพร้อมกว่านี้',
+        effects: {
+          stress: 3,
+          flags: { first_therapy_done: true }
+        }
+      }
+    ]
+  },
   {
     id: 'health_midnight_race',
     title: 'นัดใหญ่ถนนเลียบคลอง',

@@ -9,6 +9,7 @@ export type GoalId =
   | 'family_bond'
   | 'fit_at_sixty'
   | 'stage_performer'
+  | 'career_peak'
 
 export type GoalDefinition = {
   id: GoalId

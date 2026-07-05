@@ -49,12 +49,17 @@ export function createNewLife(name?: string, gender?: Gender, goals?: GoalId[]):
     intelligence: randomInt(35, 85) + statBias.intelligence,
     looks: randomInt(35, 85) + statBias.looks,
     money: 0,
+    assets: [],
+    investments: { stock: 0, crypto: 0 },
     education: 'none',
     family,
     relationships: {
       parents: randomInt(40, 90),
       friends: 0
     },
+    npcs: {},
+    conditions: [],
+    stress: 0,
     actionsUsedThisYear: 0,
     flags: {},
     goals: createPlayerGoals(resolvedGoals),

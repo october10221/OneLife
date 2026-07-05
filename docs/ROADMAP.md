@@ -83,6 +83,10 @@ content is authored against the final shape.
 systems into things with names, ladders, and arcs.
 
 ### 3.1 Real careers — Pillar: Identity + Stakes
+- **Status:** Done. (5 careers with 3–4 rung ladders and Thai titles, yearly salary paid
+  on age-up, ~35%/yr promotion rolls gated by tenure+intelligence, apply/quit yearly
+  actions with requirements, layoff firing outcome, prison strips the job, a new
+  `career_peak` goal, and the wealthy goal rebalanced to 1M. Old string-job saves migrate.)
 - **Feature:** named careers with promotion ladders, salary curves, application
   requirements (education/age/intelligence), promotions, quitting, and getting fired.
   Replace the bare `job: string` with a structured job/career state.
@@ -90,23 +94,44 @@ systems into things with names, ladders, and arcs.
   pride and of failure.
 
 ### 3.2 Relationships as characters — Pillar: Story + Stakes
+- **Status:** Done. (Named partner entity layered over the existing closeness number —
+  dating → engaged → married → divorced with engine-generated Thai log lines; breakup
+  finally clears the partner; 3 recurring NPC slots — childhood friend, rival, mentor —
+  with arcs spanning school to old age; 14 new/rewired events; existing content untouched
+  and old saves migrate a named partner automatically.)
 - **Feature:** promote relationships from bare numbers to named entities (name, type,
   closeness, status). Support dating → marriage → divorce, drift, conflict, and
   reconciliation. Introduce recurring named NPCs (childhood friend, rival, mentor).
 - **Goal:** emotional beats the player remembers — a betrayal, a reunion, a breakup.
 
 ### 3.3 Risk & drama — Pillar: Stakes
+- **Status:** Done. (Two new engine mechanics: weighted random `outcomes` on choices and
+  a prison state that skips years — plus 13 events: crime with real sentencing, accidents
+  and disasters, a full gambling addiction spiral with intervention/rock-bottom/relapse
+  arcs, and post-prison stigma content. Pool now 89 events, all verified firing.)
 - **Feature:** crime and consequences (theft/fraud → arrest → prison time that skips
   years); random accidents and disasters; gambling / lottery / risky investment for
   high-variance money; addictions and vices with downward spirals to escape.
 - **Goal:** the moments players screenshot and retell.
 
 ### 3.4 Health, disease & mind — Pillar: Stakes
+- **Status:** Done. (5 chronic conditions with yearly taxes — hypertension, diabetes,
+  office syndrome, insomnia, burnout — acquired through warning events the player can
+  heed or gamble on, each curable through costly treatment decisions; a visible stress
+  meter 0–100 that drifts yearly from work/debt/prison and eases with pets, family,
+  exercise, and therapy; stress ≥ 80 triggers a burnout breaking-point event with three
+  painful exits; chronic conditions produce their own named cause of death.)
 - **Feature:** chronic conditions and diseases tied to age and habits (not just an
   `health` number), recovery decisions, and a mental-health/burnout dimension.
 - **Goal:** mortality and wellbeing feel earned by choices, not arbitrary.
 
 ### 3.5 Personal finance — Pillar: Stakes
+- **Status:** Done. (Yearly cost of living from 18 + per-asset upkeep, shown in the age
+  log line; 4 ownable assets with yearly happiness; stock and crypto portfolios with
+  yearly randomized returns — stock −15%..+25%, crypto −60%..+120% with dramatic swing
+  logs; 8 buy/invest/sell yearly actions replacing the flat risky-invest; wealthy goal,
+  millionaire achievement, and life score now measure net worth; 6 finance events
+  including market crash, meme-coin rug pull, and asset money sinks.)
 - **Feature:** yearly income and expenses, assets (house, car, pets) as status, money
   sinks, and event hooks; basic investing.
 - **Goal:** money becomes a resource to manage over a lifetime, not a single counter.
@@ -123,11 +148,18 @@ systems into things with names, ladders, and arcs.
 **Goal:** give death meaning and make "new life" irresistible.
 
 ### 4.1 End-of-life payoff — Pillar: Legacy
+- **Status:** Done. (Named Thai cause of death derived from how the player actually died;
+  17 flag/stat-based achievements; a life score with 5 Thai rating tiers calibrated by
+  simulation; a **persona verdict** — "what kind of person were they" — composed from 7
+  scored dimensions of the life actually lived, with blended titles for dual natures;
+  all shown in the revamped death summary alongside the goal tally.)
 - **Feature:** achievements/titles, a life score and rating, a named cause of death, and
   goal completion tallied against the Phase 2 bucket list.
 - **Goal:** every death produces a verdict worth reacting to.
 
 ### 4.2 Generational play (heir) — Pillar: Legacy
+- **Status:** Skipped by owner decision (2026-07-05) — the game stays single-life for now;
+  everything should resolve within one lifetime. Revisit only if the owner asks.
 - **Feature:** on death, continue as a child, inheriting money and some traits.
 - **Goal:** the strongest replay driver — a life becomes a dynasty.
 

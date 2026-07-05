@@ -103,6 +103,42 @@ button:disabled {
   gap: 0.5rem;
 }
 
+.death-cause {
+  color: #f87171;
+  margin: 0 0 0.75rem;
+}
+
+.persona-block {
+  border-left: 3px solid #4ade80;
+  padding-left: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.persona-block h3 {
+  margin: 0 0 0.35rem;
+}
+
+.persona-block p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.life-rating {
+  margin: 0 0 0.75rem;
+}
+
+.achievement-block h3 {
+  margin: 0 0 0.35rem;
+}
+
+.achievement-list {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
 .layout-grid {
   display: grid;
   grid-template-columns: 280px 1fr;

@@ -3,6 +3,10 @@ import type { LifeLogEntry } from './LifeLog'
 import type { Stats } from './Stats'
 import type { TraitId } from './Trait'
 import type { PlayerGoal } from './Goal'
+import type { PlayerJob } from './Career'
+import type { PartnerProfile, PlayerNpcs } from './Relationship'
+import type { AssetId, Investments } from './Finance'
+import type { ConditionId } from './Condition'
 
 export type Gender = 'male' | 'female'
 
@@ -33,13 +37,21 @@ export type Player = Stats & {
   age: number
   alive: boolean
   money: number
+  assets: AssetId[]
+  investments: Investments
   education: EducationLevel
-  job?: string
+  job?: PlayerJob
   family: Family
   relationships: Relationships
+  partnerProfile?: PartnerProfile
+  npcs: PlayerNpcs
   actionsUsedThisYear: number
   flags: PlayerFlags
   goals: PlayerGoal[]
+  conditions: ConditionId[]
+  stress: number
+  prisonYearsLeft?: number
+  causeOfDeath?: string
   pendingEvent?: LifeEvent
   log: LifeLogEntry[]
 }

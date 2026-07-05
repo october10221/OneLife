@@ -177,6 +177,8 @@ export const childhoodEvents: LifeEvent[] = [
         effects: {
           happiness: 5,
           relationships: { friends: 10 },
+          npcMeet: 'childhoodFriend',
+          npcs: { childhoodFriend: 30 },
           flags: { friendship_pact_done: true, sworn_friend: true }
         }
       },

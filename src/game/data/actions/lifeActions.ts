@@ -1,6 +1,57 @@
-import type { LifeAction } from '../../models'
+import type { CareerId, LifeAction } from '../../models'
+import { canApplyForCareer } from '../../engine/careerProgress'
+import { careerDefinitions } from '../careers'
+
+function applyJobAction(careerId: CareerId, description: string, resultText: string): LifeAction {
+  const career = careerDefinitions[careerId]
+  return {
+    id: `apply_${careerId}`,
+    label: `สมัครงาน: ${career.name}`,
+    description,
+    resultText,
+    minAge: career.requirements.minAge,
+    tags: ['career'],
+    condition: player => canApplyForCareer(player, careerId),
+    effects: { career: careerId, happiness: 2 }
+  }
+}
 
 export const lifeActions: LifeAction[] = [
+  applyJobAction(
+    'office',
+    'ยื่นใบสมัครงานประจำในบริษัท มีเงินเดือนและเส้นทางเติบโต',
+    'คุณผ่านสัมภาษณ์และเริ่มงานออฟฟิศตำแหน่งแรกในชีวิต'
+  ),
+  applyJobAction(
+    'trades',
+    'ฝากตัวเป็นลูกมือช่าง เรียนรู้งานฝีมือจากของจริง',
+    'คุณเริ่มเป็นลูกมือในอู่ มือเปื้อนจาระบีแต่ใจฟู'
+  ),
+  applyJobAction(
+    'medic',
+    'สมัครเข้าโรงพยาบาล เส้นทางที่ยาวและหินที่สุด',
+    'คุณสวมชุดกาวน์ครั้งแรกในฐานะแพทย์ฝึกหัด'
+  ),
+  applyJobAction(
+    'merchant',
+    'เปิดแผงค้าขายของตัวเอง เริ่มจากเล็กแต่เป็นนายตัวเอง',
+    'แผงของคุณเปิดขายวันแรก กำไรน้อยแต่ทุกบาทเป็นของคุณ'
+  ),
+  applyJobAction(
+    'artist',
+    'ใช้ฝีมือดนตรีที่สั่งสมมาหางานเล่นประจำ',
+    'คุณกลายเป็นนักดนตรีอาชีพเต็มตัว เวทีเล็ก ๆ แต่เป็นของจริง'
+  ),
+  {
+    id: 'quit_job',
+    label: 'ลาออกจากงาน',
+    description: 'ทิ้งตำแหน่งปัจจุบันเพื่อเริ่มต้นใหม่',
+    resultText: 'คุณยื่นใบลาออกและเดินออกมาพร้อมกล่องของส่วนตัวหนึ่งใบ อิสระและความไม่แน่นอนมาพร้อมกัน',
+    minAge: 16,
+    tags: ['career'],
+    condition: player => player.job !== undefined,
+    effects: { career: 'none', happiness: -1 }
+  },
   {
     id: 'study',
     label: 'อ่านหนังสือ',
@@ -41,7 +92,7 @@ export const lifeActions: LifeAction[] = [
     minAge: 8,
     maxAge: 90,
     tags: ['health'],
-    effects: { health: 3, happiness: 1 }
+    effects: { health: 3, happiness: 1, stress: -2 }
   },
   {
     id: 'family_time',
@@ -72,7 +123,7 @@ export const lifeActions: LifeAction[] = [
     maxAge: 70,
     tags: ['career'],
     condition: player => player.job !== undefined,
-    effects: { money: 1200, health: -2, happiness: -1 }
+    effects: { money: 1200, health: -2, happiness: -1, stress: 3 }
   },
   {
     id: 'night_out',
@@ -82,18 +133,95 @@ export const lifeActions: LifeAction[] = [
     minAge: 18,
     maxAge: 55,
     tags: ['social'],
-    effects: { happiness: 4, health: -2, money: -800, relationships: { friends: 3 } }
+    effects: { happiness: 4, health: -2, money: -800, stress: -3, relationships: { friends: 3 } }
   },
   {
-    id: 'risky_invest',
-    label: 'ลงทุนความเสี่ยงสูง',
-    description: 'เอาเงินเก็บบางส่วนไปเสี่ยงในตลาดที่ขึ้นแรงลงแรง',
-    resultText: 'พอร์ตของคุณโตขึ้นในปีนี้ แลกกับหลายคืนที่นั่งเฝ้ากราฟจนเครียด',
+    id: 'invest_stock',
+    label: 'ลงทุนหุ้น 5,000',
+    description: 'ย้ายเงินสดเข้าพอร์ตหุ้น โตช้าแต่มั่นคงกว่า ผลตอบแทนขยับทุกปี',
+    resultText: 'คุณโอนเงินเข้าพอร์ตหุ้นและตั้งใจว่าจะไม่เช็คกราฟทุกชั่วโมง (ซึ่งล้มเหลวตั้งแต่วันแรก)',
     minAge: 20,
-    maxAge: 70,
+    maxAge: 85,
     tags: ['career'],
     condition: player => player.money >= 5000,
-    effects: { money: 2000, happiness: -2 }
+    effects: { invest: { stock: 5000 } }
+  },
+  {
+    id: 'invest_crypto',
+    label: 'ลงทุน crypto 5,000',
+    description: 'เงินก้อนนี้อาจคูณสามหรือหายไปครึ่งหนึ่งภายในปีเดียว',
+    resultText: 'คุณกดซื้อเหรียญแล้วนั่งมองกราฟที่เต้นแรงกว่าหัวใจตัวเอง',
+    minAge: 20,
+    maxAge: 85,
+    tags: ['career'],
+    condition: player => player.money >= 5000,
+    effects: { invest: { crypto: 5000 }, happiness: 1 }
+  },
+  {
+    id: 'sell_stock_all',
+    label: 'ขายพอร์ตหุ้นทั้งหมด',
+    description: 'เทขายหุ้นทุกตัวกลับมาเป็นเงินสด',
+    resultText: 'คุณเทขายพอร์ตหุ้นทั้งหมด เงินกลับเข้าบัญชีพร้อมความโล่งปนเสียดายเล็ก ๆ',
+    minAge: 20,
+    maxAge: 95,
+    tags: ['career'],
+    condition: player => player.investments.stock > 0,
+    effects: { investSellAll: 'stock' }
+  },
+  {
+    id: 'sell_crypto_all',
+    label: 'ขายพอร์ต crypto ทั้งหมด',
+    description: 'ขายทุกเหรียญกลับมาเป็นเงินสด ก่อนที่กราฟจะเปลี่ยนใจ',
+    resultText: 'คุณกดขายทุกเหรียญ มือยังสั่นตอนเห็นยอดเงินเข้าบัญชี',
+    minAge: 20,
+    maxAge: 95,
+    tags: ['career'],
+    condition: player => player.investments.crypto > 0,
+    effects: { investSellAll: 'crypto' }
+  },
+  {
+    id: 'buy_house',
+    label: 'ซื้อบ้าน',
+    description: 'บ้านของตัวเองหลังแรก ราคา 300,000',
+    resultText: 'คุณรับกุญแจบ้านของตัวเองมาไว้ในมือ กลิ่นสีใหม่กับความรู้สึกว่า "ถึงบ้านแล้ว" ที่แท้จริง',
+    minAge: 25,
+    maxAge: 80,
+    tags: ['family'],
+    condition: player => player.money >= 300000 && !player.assets.includes('house'),
+    effects: { money: -300000, assets: { house: true }, happiness: 6 }
+  },
+  {
+    id: 'buy_car',
+    label: 'ซื้อรถยนต์',
+    description: 'รถคันแรกของชีวิต ราคา 80,000',
+    resultText: 'คุณขับรถของตัวเองออกจากเต็นท์รถอย่างช้า ๆ พร้อมยิ้มที่หุบไม่ลง',
+    minAge: 20,
+    maxAge: 80,
+    tags: ['social'],
+    condition: player => player.money >= 80000 && !player.assets.includes('car'),
+    effects: { money: -80000, assets: { car: true }, happiness: 4 }
+  },
+  {
+    id: 'buy_motorbike',
+    label: 'ซื้อมอเตอร์ไซค์',
+    description: 'สองล้อคู่ใจ ราคา 15,000',
+    resultText: 'คุณบิดรถคันใหม่รอบหมู่บ้านหนึ่งรอบ ลมปะทะหน้าเหมือนอิสรภาพ',
+    minAge: 18,
+    maxAge: 70,
+    tags: ['social'],
+    condition: player => player.money >= 15000 && !player.assets.includes('motorbike'),
+    effects: { money: -15000, assets: { motorbike: true }, happiness: 3 }
+  },
+  {
+    id: 'adopt_pet',
+    label: 'รับสัตว์เลี้ยงมาดูแล',
+    description: 'เพื่อนสี่ขาหนึ่งชีวิต ค่าเริ่มต้น 2,000',
+    resultText: 'สมาชิกใหม่ของบ้านสำรวจทุกซอกมุมแล้วเลือกนอนทับเท้าคุณเป็นที่แรก',
+    minAge: 18,
+    maxAge: 85,
+    tags: ['family'],
+    condition: player => player.money >= 2000 && !player.assets.includes('pet'),
+    effects: { money: -2000, assets: { pet: true }, happiness: 3 }
   },
   {
     id: 'make_merit',
@@ -103,7 +231,7 @@ export const lifeActions: LifeAction[] = [
     minAge: 10,
     maxAge: 95,
     tags: ['social'],
-    effects: { money: -300, happiness: 3 }
+    effects: { money: -300, happiness: 3, stress: -2 }
   },
   {
     id: 'extra_tutoring',

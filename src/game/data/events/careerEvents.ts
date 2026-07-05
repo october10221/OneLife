@@ -36,6 +36,160 @@ export const careerEvents: LifeEvent[] = [
     ]
   },
   {
+    id: 'career_rival_returns',
+    title: 'ชื่อที่คุ้นเคยในห้องประชุม',
+    description: 'บริษัทเรียกประชุมทีมประมูลงานใหญ่ แล้วตัวแทนฝั่งคู่แข่งก็เดินเข้ามา — คนเดียวกับที่เคยแย่งที่หนึ่งกับคุณสมัยเรียน เขายิ้มมุมปากแบบเดิมเป๊ะ',
+    minAge: 25,
+    maxAge: 45,
+    weight: 12,
+    tags: ['career', 'relationship'],
+    condition: player =>
+      player.npcs.rival !== undefined && player.job !== undefined && !hasFlag(player, 'rival_showdown_done'),
+    choices: [
+      {
+        id: 'crush_them',
+        label: 'ทุ่มทุกอย่างเพื่อชนะให้ได้',
+        resultText: 'คุณทำงานหนักที่สุดในรอบหลายปีและคว้างานนั้นมาได้ ตอนเดินสวนกันเขาพยักหน้าให้เบา ๆ — ความเคารพที่ต้องแลกมาด้วยการนอนสี่ชั่วโมง',
+        effects: {
+          money: 8000,
+          intelligence: 3,
+          health: -5,
+          npcs: { rival: -10 },
+          flags: { rival_showdown_done: true }
+        }
+      },
+      {
+        id: 'join_forces',
+        label: 'เสนอให้สองบริษัทร่วมมือกันแทน',
+        resultText: 'ดีลร่วมที่ไม่มีใครคาดคิดกลายเป็นงานที่ดีที่สุดของทั้งคู่ หลังเลิกประชุมเขาชวนไปกินข้าว "รู้ไหม ฉันเก่งขนาดนี้ก็เพราะแข่งกับแกนั่นแหละ"',
+        effects: {
+          money: 5000,
+          happiness: 4,
+          npcs: { rival: 25 },
+          flags: { rival_showdown_done: true }
+        }
+      }
+    ]
+  },
+  {
+    id: 'career_mentor_appears',
+    title: 'คนที่มองเห็นอะไรบางอย่างในตัวคุณ',
+    description: 'รุ่นใหญ่ในสายงานที่ใคร ๆ ก็เกรงใจ เรียกคุณไปคุยหลังประชุม "ฝีมือแบบนี้ถ้าไม่มีคนชี้ทางก็เสียของ สนใจให้ฉันช่วยไหม"',
+    minAge: 20,
+    maxAge: 40,
+    weight: 7,
+    tags: ['career', 'relationship'],
+    condition: player => player.npcs.mentor === undefined && player.job !== undefined,
+    choices: [
+      {
+        id: 'accept_mentor',
+        label: 'ยกมือไหว้แล้วขอเป็นลูกศิษย์',
+        resultText: 'ทุกบทเรียนของเขาแลกมาด้วยงานที่หนักขึ้น แต่โลกการทำงานที่เคยมืด ๆ เริ่มมีแผนที่นำทาง',
+        effects: {
+          intelligence: 4,
+          health: -1,
+          npcMeet: 'mentor',
+          npcs: { mentor: 15 }
+        }
+      },
+      {
+        id: 'go_it_alone',
+        label: 'ขอบคุณ แต่อยากพิสูจน์ด้วยตัวเอง',
+        resultText: 'คุณเลือกทางที่ชันกว่าและภูมิใจกับทุกก้าวที่ปีนเอง แม้บางครั้งจะแอบสงสัยว่าทางลัดสายนั้นหน้าตาเป็นยังไง',
+        effects: {
+          happiness: 2,
+          intelligence: 1
+        }
+      }
+    ]
+  },
+  {
+    id: 'career_mentor_gamble',
+    title: 'คำแนะนำที่ฟังดูบ้า',
+    description: 'ผู้ชี้ทางของคุณโทรมากลางดึก "มีตำแหน่งเปิดในโปรเจกต์ที่ทุกคนบอกว่าเจ๊งแน่ แต่ฉันว่ามันคือโอกาสของแก เชื่อฉันไหม"',
+    minAge: 25,
+    maxAge: 50,
+    weight: 9,
+    tags: ['career'],
+    condition: player =>
+      player.npcs.mentor !== undefined && player.job !== undefined && !hasFlag(player, 'mentor_gamble_done'),
+    choices: [
+      {
+        id: 'trust_mentor',
+        label: 'เชื่อเขาแล้วกระโดดลงไป',
+        resultText: 'โปรเจกต์ที่ "เจ๊งแน่" กลายเป็นตำนานของบริษัท และชื่อของคุณติดอยู่กับมัน เขาพูดแค่ว่า "ฉันบอกแล้ว" แล้วยิ้ม',
+        effects: {
+          money: 12000,
+          intelligence: 3,
+          health: -3,
+          npcs: { mentor: 20 },
+          flags: { mentor_gamble_done: true }
+        }
+      },
+      {
+        id: 'play_it_safe',
+        label: 'ขอผ่าน มันเสี่ยงเกินไป',
+        resultText: 'โปรเจกต์นั้นรุ่งจริงอย่างที่เขาว่า เขาไม่เคยพูดถึงมันอีกเลย ซึ่งทำให้มันดังอยู่ในหัวคุณกว่าเดิม',
+        effects: {
+          happiness: -3,
+          intelligence: 2,
+          npcs: { mentor: -10 },
+          flags: { mentor_gamble_done: true }
+        }
+      }
+    ]
+  },
+  {
+    id: 'career_embezzle_temptation',
+    title: 'ช่องโหว่ในระบบบัญชี',
+    description: 'คุณบังเอิญพบช่องโหว่ในระบบเบิกจ่ายของบริษัท เงินก้อนใหญ่สามารถไหลเข้าบัญชีคุณได้โดยแทบไม่ทิ้งร่องรอย — คำว่า "แทบ" นั่นแหละที่ทำให้มือคุณเย็น',
+    minAge: 25,
+    maxAge: 50,
+    weight: 5,
+    tags: ['career', 'money'],
+    condition: player => player.job !== undefined && !hasFlag(player, 'embezzle_done'),
+    choices: [
+      {
+        id: 'take_the_money',
+        label: 'โยกเงินเข้าบัญชีตัวเอง',
+        resultText: 'คุณตัดสินใจเสี่ยงกับช่องโหว่นั้น',
+        effects: {},
+        outcomes: [
+          {
+            weight: 55,
+            resultText: 'เงินไหลเข้ามาเงียบ ๆ ไม่มีใครตรวจพบ คุณรวยขึ้นพร้อมนิสัยเช็คโทรศัพท์ทุกครั้งที่มีเบอร์แปลกโทรมา',
+            effects: {
+              money: 30000,
+              happiness: -3,
+              flags: { embezzle_done: true, dirty_money: true }
+            }
+          },
+          {
+            weight: 45,
+            resultText: 'ฝ่ายตรวจสอบเจอความผิดปกติในสามเดือน ตำรวจมารอที่ล็อบบี้ตอนเช้าวันจันทร์ ศาลตัดสินจำคุกสองปี',
+            effects: {
+              money: -15000,
+              happiness: -10,
+              prisonYears: 2,
+              flags: { embezzle_done: true, ex_convict: true }
+            }
+          }
+        ]
+      },
+      {
+        id: 'report_the_hole',
+        label: 'รายงานช่องโหว่ให้บริษัทปิด',
+        resultText: 'ฝ่ายไอทีอุดช่องโหว่ภายในสัปดาห์นั้น ผู้บริหารส่งซองขอบคุณมาให้พร้อมจดชื่อคุณไว้ในลิสต์คนที่ไว้ใจได้',
+        effects: {
+          money: 3000,
+          happiness: 3,
+          intelligence: 2,
+          flags: { embezzle_done: true }
+        }
+      }
+    ]
+  },
+  {
     id: 'career_friend_business_offer',
     title: 'สัญญาใต้ต้นหูกวาง ภาคสอง',
     description: 'เพื่อนรักที่สาบานกันไว้ตั้งแต่เด็กกลับมาพร้อมแผนธุรกิจในมือ "ร้านกาแฟตรงหัวมุมกำลังเซ้ง ลงขันกันคนละครึ่งไหม แกกับฉัน เหมือนเดิม"',
@@ -53,6 +207,7 @@ export const careerEvents: LifeEvent[] = [
           money: -15000,
           happiness: 5,
           relationships: { friends: 8 },
+          npcs: { childhoodFriend: 10 },
           flags: { friend_business_done: true, joint_business: true }
         }
       },
@@ -86,6 +241,7 @@ export const careerEvents: LifeEvent[] = [
           money: 20000,
           happiness: -6,
           relationships: { friends: -20 },
+          npcs: { childhoodFriend: -40 },
           flags: { betrayal_done: true, business_ended: true }
         }
       },
@@ -170,8 +326,20 @@ export const careerEvents: LifeEvent[] = [
       {
         id: 'trust_the_ship',
         label: 'ทำงานต่อไปตามปกติ ไม่หวั่นไหว',
-        resultText: 'พายุผ่านไปโดยแผนกคุณรอดทั้งทีม ความนิ่งของคุณกลายเป็นที่พูดถึง แม้จะมีบางคืนที่คุณนอนไม่ค่อยหลับ',
-        effects: { happiness: 2, health: -2 }
+        resultText: 'คุณเลือกปักหลักกับที่เดิม',
+        effects: {},
+        outcomes: [
+          {
+            weight: 70,
+            resultText: 'พายุผ่านไปโดยแผนกคุณรอดทั้งทีม ความนิ่งของคุณกลายเป็นที่พูดถึง แม้จะมีบางคืนที่คุณนอนไม่ค่อยหลับ',
+            effects: { happiness: 2, health: -2 }
+          },
+          {
+            weight: 30,
+            resultText: 'ชื่อคุณอยู่ในรอบปลดจริง กล่องลังกับซองชดเชยบาง ๆ คือสิ่งที่บริษัทตอบแทนความภักดี คุณยืนหน้าตึกที่ทำงานมาหลายปีแล้วหายใจลึกหนึ่งครั้ง',
+            effects: { money: 5000, happiness: -7, career: 'none' }
+          }
+        ]
       }
     ]
   },
@@ -268,8 +436,8 @@ export const careerEvents: LifeEvent[] = [
       {
         id: 'accept_offer',
         label: 'รับข้อเสนอ',
-        resultText: 'คุณเริ่มมีรายได้ที่มั่นคง',
-        effects: { money: 12000, happiness: 2 }
+        resultText: 'คุณเริ่มงานแรกในตำแหน่งพนักงานทั่วไป และมีรายได้ที่มั่นคง',
+        effects: { happiness: 2, career: 'office' }
       },
       {
         id: 'keep_searching',

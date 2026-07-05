@@ -25,7 +25,47 @@ Each choice should include:
 - `id` — unique within its event
 - `label`
 - `resultText`
-- `effects` — stats, `money`, `education`, `relationships`, and `flags`
+- `effects` — stats, `money`, `education`, `relationships`, `flags`, `prisonYears`,
+  `career`, `partnerStatus`, `npcMeet`, `npcs`, `assets` (add/remove like flags),
+  `invest` (buys from cash), `investSellAll`, `conditions` (inflict/cure like flags),
+  and `stress` (delta, clamped 0–100)
+- `outcomes` (optional) — weighted random results for risky choices
+
+## Named Characters in Content
+
+- Start a romance with `partnerStatus: 'dating'` (engine names the partner and logs it);
+  advance with `'engaged'`/`'married'`; end it with `'breakup'` — this clears both the
+  profile and the partner number, so post-breakup dating events become eligible again.
+- Gate partner content on `player.partnerProfile?.status` (e.g. wedding requires
+  'engaged', divorce requires 'married' plus low closeness).
+- Create a recurring NPC with `npcMeet: 'childhoodFriend' | 'rival' | 'mentor'` and move
+  the bond with `npcs: { rival: -10 }`. Condition follow-ups on
+  `player.npcs.rival !== undefined` so the same named person returns decades later.
+- Do not put personal names in event text — the engine's log lines carry the names.
+
+## Risky Choices (outcomes)
+
+When a choice should succeed or fail by chance, give it `outcomes`. The engine picks one
+by weight and uses that entry's `resultText` and `effects` instead of the choice's own
+(which then serve only as a fallback and should still be valid Thai text):
+
+```ts
+{
+  id: 'all_in',
+  label: 'เทหมดหน้าตัก',
+  resultText: 'คุณดันเงินทั้งกองเข้ากลางโต๊ะ',
+  effects: {},
+  outcomes: [
+    { weight: 25, resultText: '...ชนะ...', effects: { money: 25000, happiness: 7 } },
+    { weight: 75, resultText: '...หมดตัว...', effects: { money: -15000, flags: { gambling_debt: true } } }
+  ]
+}
+```
+
+Guidelines: risky options should usually have negative expected value but a tempting
+upside; the safe option should be quietly reasonable. Crime can sentence the player with
+`prisonYears` (2–4 years) in a failure outcome — prison skips events, actions, and
+education until released. Pair crime with an `ex_convict` flag for stigma follow-ups.
 
 ## Flags and Chains
 

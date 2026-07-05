@@ -1,5 +1,7 @@
 import type { GoalDefinition, GoalId } from '../models'
 import { hasFlag } from '../engine/flags'
+import { isAtCareerPeak } from '../engine/careerProgress'
+import { getNetWorth } from '../engine/finance'
 
 export const goalDefinitions: Record<GoalId, GoalDefinition> = {
   graduate_degree: {
@@ -16,9 +18,9 @@ export const goalDefinitions: Record<GoalId, GoalDefinition> = {
   },
   wealthy: {
     id: 'wealthy',
-    label: 'มีเงินเก็บก้อนโต',
-    description: 'สะสมเงินให้ถึง 100,000',
-    check: player => player.money >= 100000
+    label: 'มีเงินล้าน',
+    description: 'สร้างความมั่งคั่งรวม (เงินสด + พอร์ตลงทุน + ทรัพย์สิน) ให้ถึง 1,000,000',
+    check: player => getNetWorth(player) >= 1000000
   },
   long_life: {
     id: 'long_life',
@@ -49,6 +51,12 @@ export const goalDefinitions: Record<GoalId, GoalDefinition> = {
     label: 'ได้ขึ้นเวทีเป็นนักดนตรี',
     description: 'ไปให้ถึงวันที่ได้เล่นดนตรีต่อหน้าผู้คนจริง ๆ',
     check: player => hasFlag(player, 'music_performer')
+  },
+  career_peak: {
+    id: 'career_peak',
+    label: 'ไต่ถึงจุดสูงสุดของอาชีพ',
+    description: 'เลื่อนขั้นจนถึงตำแหน่งสูงสุดของสายอาชีพใดอาชีพหนึ่ง',
+    check: player => player.job !== undefined && isAtCareerPeak(player.job)
   }
 }
 

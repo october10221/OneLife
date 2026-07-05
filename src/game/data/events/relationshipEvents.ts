@@ -3,6 +3,275 @@ import { hasFlag } from '../../engine/flags'
 
 export const relationshipEvents: LifeEvent[] = [
   {
+    id: 'relationship_rival_truce',
+    title: 'กาแฟกับคู่ปรับเก่า',
+    description: 'ข้อความจากคนที่แข่งกับคุณมาทั้งชีวิตเด้งขึ้นมา "ว่าง ๆ มากินกาแฟกันไหม แก่กันขนาดนี้แล้ว น่าจะคุยกันรู้เรื่องสักที"',
+    minAge: 50,
+    maxAge: 80,
+    weight: 8,
+    tags: ['relationship'],
+    condition: player => player.npcs.rival !== undefined && !hasFlag(player, 'rival_truce_done'),
+    choices: [
+      {
+        id: 'meet_for_coffee',
+        label: 'ไปตามนัด',
+        resultText: 'สองชั่วโมงของการแฉความหลังกันคนละชุด คุณเพิ่งรู้ว่าเขาเก็บข่าวความสำเร็จของคุณไว้ทุกชิ้น เหมือนที่คุณเก็บของเขา',
+        effects: {
+          happiness: 6,
+          npcs: { rival: 40 },
+          flags: { rival_truce_done: true }
+        }
+      },
+      {
+        id: 'leave_it_in_past',
+        label: 'อ่านแล้วไม่ตอบ',
+        resultText: 'บางสงครามจบไปนานแล้ว คุณแค่ไม่รู้จะเริ่มสนทนากับอดีตยังไง ข้อความนั้นค้างอยู่อย่างนั้นตลอดไป',
+        effects: {
+          happiness: -2,
+          intelligence: 1,
+          flags: { rival_truce_done: true }
+        }
+      }
+    ]
+  },
+  {
+    id: 'relationship_mentor_farewell',
+    title: 'ข่าวจากคนที่เคยชี้ทาง',
+    description: 'โทรศัพท์แจ้งข่าวว่าผู้ชี้ทางของคุณจากไปอย่างสงบเมื่อคืน งานอำลาจัดวันเสาร์นี้ และครอบครัวเขาถามว่าคุณจะพูดอะไรสักหน่อยไหม',
+    minAge: 40,
+    maxAge: 80,
+    weight: 7,
+    tags: ['relationship'],
+    condition: player => player.npcs.mentor !== undefined && !hasFlag(player, 'mentor_farewell_done'),
+    choices: [
+      {
+        id: 'give_eulogy',
+        label: 'ขึ้นพูดในงานทั้งที่รู้ว่าจะร้องไห้',
+        resultText: 'คุณเล่าเรื่องโทรศัพท์ตอนตีสองครั้งนั้นให้ทั้งงานฟัง เสียงหัวเราะปนสะอื้นเต็มห้อง ทางที่เขาชี้ไว้ยังอยู่ในตัวคุณทุกก้าว',
+        effects: {
+          happiness: -3,
+          intelligence: 3,
+          relationships: { friends: 5 },
+          flags: { mentor_farewell_done: true }
+        }
+      },
+      {
+        id: 'grieve_quietly',
+        label: 'ไปร่วมงานเงียบ ๆ แถวหลังสุด',
+        resultText: 'คุณวางดอกไม้แล้วออกจากงานก่อนใคร บางความรู้สึกมันใหญ่เกินกว่าจะพูดต่อหน้าคน คุณขับรถวนเส้นทางที่เขาเคยพาไปจนค่ำ',
+        effects: {
+          happiness: -5,
+          flags: { mentor_farewell_done: true }
+        }
+      }
+    ]
+  },
+  {
+    id: 'relationship_wedding_day',
+    title: 'วันที่รอคอย',
+    description: 'ฤกษ์งานแต่งของพวกคุณใกล้เข้ามา เหลือแค่ต้องตัดสินใจว่าจะจัดแบบไหน — เงินเก็บกับความฝันของอีกฝ่ายวางอยู่คนละฝั่งของตาชั่ง',
+    minAge: 22,
+    maxAge: 55,
+    weight: 16,
+    tags: ['relationship', 'family'],
+    condition: player => player.partnerProfile?.status === 'engaged',
+    choices: [
+      {
+        id: 'grand_wedding',
+        label: 'จัดใหญ่ให้สมกับที่รอมา',
+        resultText: 'งานคืนนั้นทุกคนที่คุณรักอยู่พร้อมหน้า ภาพคู่บ่าวสาวกลางแสงไฟกลายเป็นรูปที่แขวนกลางบ้านไปตลอด แม้บัญชีจะเบาหวิว',
+        effects: {
+          money: -60000,
+          happiness: 10,
+          partnerStatus: 'married',
+          relationships: { partner: 12, parents: 6 },
+          flags: { married_once: true }
+        }
+      },
+      {
+        id: 'simple_wedding',
+        label: 'จดทะเบียนเรียบง่าย เก็บเงินไว้สร้างชีวิต',
+        resultText: 'มีแค่ครอบครัวกับเพื่อนสนิทไม่กี่คนที่อำเภอ แหวนเกลี้ยง ๆ สองวง แต่มือที่กุมกันแน่นไม่ต่างจากงานหรูที่ไหน',
+        effects: {
+          money: -5000,
+          happiness: 5,
+          partnerStatus: 'married',
+          relationships: { partner: 8 },
+          flags: { married_once: true }
+        }
+      }
+    ]
+  },
+  {
+    id: 'relationship_dating_crossroad',
+    title: 'ความเงียบที่กินเวลานาน',
+    description: 'ช่วงหลังพวกคุณเจอกันน้อยลง คุยกันสั้นลง คืนนี้อีกฝ่ายพูดขึ้นมาเบา ๆ ว่า "เรายังเหมือนเดิมกันอยู่ไหม"',
+    minAge: 18,
+    maxAge: 60,
+    weight: 13,
+    tags: ['relationship'],
+    condition: player =>
+      player.partnerProfile?.status === 'dating' && (player.relationships.partner ?? 0) < 30,
+    choices: [
+      {
+        id: 'end_it_kindly',
+        label: 'ยอมรับความจริงแล้วบอกลาดี ๆ',
+        resultText: 'พวกคุณนั่งคุยกันครั้งสุดท้ายอย่างคนที่เคยรักกัน ไม่มีใครผิด มีแค่ทางที่ไม่ไปด้วยกันแล้ว',
+        effects: {
+          happiness: -5,
+          intelligence: 2,
+          partnerStatus: 'breakup'
+        }
+      },
+      {
+        id: 'fight_for_it',
+        label: 'ขอเวลาพิสูจน์ว่ายังรักอยู่',
+        resultText: 'คุณเริ่มจากมื้อเย็นทุกวันศุกร์และการฟังที่ตั้งใจกว่าเดิม ความรู้สึกบางอย่างค่อย ๆ ไหลกลับมา',
+        effects: {
+          happiness: 2,
+          relationships: { partner: 15 },
+          money: -1500
+        }
+      }
+    ]
+  },
+  {
+    id: 'relationship_married_drift',
+    title: 'คนแปลกหน้าในบ้านเดียวกัน',
+    description: 'ชีวิตแต่งงานของพวกคุณกลายเป็นตารางเวร ต่างคนต่างเหนื่อย ต่างคนต่างเงียบ มื้อข้าวมีเสียงช้อนดังกว่าเสียงคุย',
+    minAge: 25,
+    maxAge: 70,
+    weight: 12,
+    tags: ['relationship'],
+    condition: player =>
+      player.partnerProfile?.status === 'married' && (player.relationships.partner ?? 0) < 40,
+    choices: [
+      {
+        id: 'date_again',
+        label: 'ชวนกันไปเดตเหมือนตอนเพิ่งเจอกัน',
+        resultText: 'ร้านเดิมที่เคยไปสมัยจีบกันยังอยู่ และตรงมุมโต๊ะนั้น คุณได้ยินเสียงหัวเราะแบบที่ไม่ได้ยินมานานมาก',
+        effects: {
+          money: -2000,
+          happiness: 5,
+          relationships: { partner: 18 }
+        }
+      },
+      {
+        id: 'let_it_drift',
+        label: 'ปล่อยไป ต่างคนต่างอยู่ก็สงบดี',
+        resultText: 'บ้านสงบจริง สงบแบบห้องรอที่ไม่มีใครเรียกคิว พวกคุณชำนาญขึ้นเรื่อย ๆ ในการเดินสวนกันโดยไม่มองตา',
+        effects: {
+          happiness: -4,
+          relationships: { partner: -12 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'relationship_divorce_papers',
+    title: 'เอกสารบนโต๊ะกินข้าว',
+    description: 'หลังปีที่เงียบที่สุดของชีวิตคู่ อีกฝ่ายวางซองเอกสารลงตรงหน้า "เราทั้งคู่รู้มานานแล้ว แค่ไม่มีใครกล้าพูดก่อน"',
+    minAge: 27,
+    maxAge: 70,
+    weight: 14,
+    tags: ['relationship', 'money'],
+    condition: player =>
+      player.partnerProfile?.status === 'married' && (player.relationships.partner ?? 0) < 20,
+    choices: [
+      {
+        id: 'sign_papers',
+        label: 'เซ็นแล้วแยกย้ายกันไปมีชีวิตที่ดี',
+        resultText: 'การหย่าจบลงอย่างผู้ใหญ่ แบ่งทรัพย์สินครึ่งหนึ่งและความทรงจำคนละกอง วันย้ายออกอีกฝ่ายพูดว่า "ขอบคุณสำหรับช่วงเวลาที่ดีนะ"',
+        effects: {
+          money: -40000,
+          happiness: -6,
+          partnerStatus: 'breakup',
+          flags: { divorced_once: true }
+        }
+      },
+      {
+        id: 'ask_for_counseling',
+        label: 'ขอโอกาสสุดท้าย ไปหานักบำบัดคู่ด้วยกัน',
+        resultText: 'ห้องนักบำบัดกลายเป็นที่แรกในรอบหลายปีที่พวกคุณพูดความจริงต่อกัน มันไม่ได้ซ่อมทุกอย่าง แต่ซองเอกสารนั้นถูกเก็บกลับเข้าลิ้นชัก',
+        effects: {
+          money: -8000,
+          happiness: 1,
+          relationships: { partner: 20 }
+        }
+      }
+    ]
+  },
+  {
+    id: 'relationship_second_honeymoon',
+    title: 'ตั๋วสองใบกับกระเป๋าใบเดิม',
+    description: 'ครบรอบแต่งงานปีนี้ คุณเจอรูปฮันนีมูนเก่าโดยบังเอิญ ทะเลในรูปยังสวยเหมือนเดิม และตั๋วเครื่องบินช่วงโปรกำลังจะหมดเขตคืนนี้',
+    minAge: 30,
+    maxAge: 75,
+    weight: 8,
+    tags: ['relationship'],
+    condition: player =>
+      player.partnerProfile?.status === 'married' && (player.relationships.partner ?? 0) >= 50,
+    choices: [
+      {
+        id: 'book_the_trip',
+        label: 'กดจองก่อนแล้วค่อยบอกทีหลัง',
+        resultText: 'ที่ชายหาดเดิม อีกฝ่ายหัวเราะจนตาหยี "แก่ขนาดนี้แล้วยังบ้าเหมือนเดิม" — คำชมที่ดีที่สุดที่คุณเคยได้รับ',
+        effects: {
+          money: -12000,
+          happiness: 8,
+          health: 2,
+          relationships: { partner: 12 }
+        }
+      },
+      {
+        id: 'save_the_money',
+        label: 'เก็บเงินไว้ดีกว่า ทะเลไม่หนีไปไหน',
+        resultText: 'คุณปิดแท็บโปรโมชั่นแล้วกลับไปทำงานต่อ ทะเลไม่หนีไปไหนจริง ๆ แต่บางโอกาสก็ไม่กลับมาอีก',
+        effects: {
+          money: 2000,
+          happiness: -2
+        }
+      }
+    ]
+  },
+  {
+    id: 'relationship_partner_illness',
+    title: 'ห้องรอหน้าห้องตรวจ',
+    description: 'คู่ชีวิตของคุณป่วยหนักต้องรักษาต่อเนื่องเป็นปี ค่ารักษาสูงและใครสักคนต้องอยู่ดูแลใกล้ชิด',
+    minAge: 35,
+    maxAge: 80,
+    weight: 6,
+    tags: ['relationship', 'health'],
+    condition: player =>
+      player.partnerProfile?.status === 'married' && !hasFlag(player, 'partner_illness_done'),
+    choices: [
+      {
+        id: 'stay_bedside',
+        label: 'ลดงานลงมาดูแลเองทุกวัน',
+        resultText: 'หนึ่งปีของโจ๊กตอนเช้า ยาตอนเย็น และมือที่กุมกันในห้องรอ วันที่หมอบอกว่าหายดี อีกฝ่ายร้องไห้แล้วพูดว่า "ถ้าไม่มีเธอ..."',
+        effects: {
+          money: -25000,
+          health: -4,
+          happiness: 3,
+          relationships: { partner: 20 },
+          flags: { partner_illness_done: true }
+        }
+      },
+      {
+        id: 'work_harder_for_bills',
+        label: 'ทำงานหนักขึ้นเพื่อจ่ายค่ารักษาที่ดีที่สุด',
+        resultText: 'คุณจ่ายค่าห้องพิเศษและหมอที่เก่งที่สุดไหว แต่เก้าอี้ข้างเตียงตัวนั้นส่วนใหญ่ว่างเปล่า อีกฝ่ายหายดีพร้อมคำถามที่ไม่เคยถามออกมา',
+        effects: {
+          money: -15000,
+          health: -2,
+          happiness: -4,
+          relationships: { partner: -8 },
+          flags: { partner_illness_done: true }
+        }
+      }
+    ]
+  },
+  {
     id: 'relationship_first_love_reunion',
     title: 'เจอกันอีกครั้ง',
     description: 'ในร้านกาแฟที่คุณแวะประจำ คนที่เคยเดินกลับบ้านทางเดียวกับคุณสมัยมัธยมยืนต่อแถวอยู่ข้างหน้า เขาหันมาแล้วตาโต "นี่เธอจริง ๆ เหรอ"',
@@ -22,6 +291,7 @@ export const relationshipEvents: LifeEvent[] = [
         effects: {
           happiness: 8,
           relationships: { partner: 50 },
+          partnerStatus: 'dating',
           flags: { reunion_done: true, reunited_love: true }
         }
       },
@@ -147,6 +417,7 @@ export const relationshipEvents: LifeEvent[] = [
           money: -30000,
           happiness: 10,
           relationships: { partner: 15 },
+          partnerStatus: 'engaged',
           flags: { proposal_done: true, engaged: true }
         }
       },
@@ -178,7 +449,8 @@ export const relationshipEvents: LifeEvent[] = [
         resultText: 'คนที่นั่งรออยู่คือคนที่คุณไม่เคยคิดถึงในแง่นั้นเลย แต่บทสนทนาเย็นนั้นทำให้คุณเริ่มมองเขาใหม่',
         effects: {
           happiness: 5,
-          relationships: { partner: 35 }
+          relationships: { partner: 35 },
+          partnerStatus: 'dating'
         }
       },
       {
@@ -250,7 +522,8 @@ export const relationshipEvents: LifeEvent[] = [
         resultText: 'คุณได้เริ่มความสัมพันธ์ใหม่ แต่เพื่อนคนนั้นไม่มานั่งโต๊ะเดิมอีกเลย ความรักครั้งนี้มีราคาที่ต้องจ่าย',
         effects: {
           happiness: 4,
-          relationships: { partner: 40, friends: -12 }
+          relationships: { partner: 40, friends: -12 },
+          partnerStatus: 'dating'
         }
       }
     ]
@@ -292,7 +565,7 @@ export const relationshipEvents: LifeEvent[] = [
         id: 'say_yes',
         label: 'ตอบตกลง',
         resultText: 'เดตครั้งนั้นเป็นไปได้ดีกว่าที่คาดไว้',
-        effects: { happiness: 5, money: -40, relationships: { partner: 35 } }
+        effects: { happiness: 5, money: -40, relationships: { partner: 35 }, partnerStatus: 'dating' }
       },
       {
         id: 'decline',
